@@ -340,6 +340,63 @@
           <span class="tab">&nbsp;</span> pre : self.etat = Etat::Libre<br />
           <span class="tab">&nbsp;</span> post : self.etat = Etat::Reserve<br />
         </div>
+        <br/>
+        <h4>Une gare est identifiée par trois lettres uniques à chaque gare </h4>
+        <div>
+          context Gare inv:<br/>
+          <span class="tab">&nbsp;</span>self.Position -> isUnique(id)<br/>
+        </div>
+        <br/>
+        <h4>Une ligne de train est identifiée par moins de six caractères uniques à chaque ligne.</h4>
+        <div>
+          context FerroviaireCie inv:<br/>
+          <span class="tab">&nbsp;</span>self.compagnie.id.size() < 6<br/>
+          <span class="tab">&nbsp;</span>self.compagnie -> isUnique(id)<br/>
+        </div>
+        <br/>
+        <h4>Un port est identifiée par trois lettres uniques à chaque port </h4>
+        <div>
+          context Port inv:<br/>
+          <span class="tab">&nbsp;</span>self.Position -> isUnique(id)<br/>
+        </div>
+        <br/>
+        <h4>Un itineraire ne peut pas durer plus de 21 jours </h4>
+        <div>
+          context Croisiere inv:<br/>
+          <span class="tab">&nbsp;</span>self.arrivee - self.depart < 21
+        </div>
+        <br/>
+        <h4>Le port de départ et d'arrivée sont identique. </h4>
+        <div>
+          context Itineraire inv:<br/>
+          <span class="tab">&nbsp;</span>self.positionDepart.croisiere.port == self.positionArrivee.croisiere.port
+        </div>
+        <br/>
+        <h4>Tous les sièges d'une même section ont le même prix </h4>
+        <div>
+          context CroisiereCie inv:<br/>
+          <span class="tab">&nbsp;</span>self.compagnie.transport.section.loge.cabine.allInstances() -> forAll(s1, s2: self.compagnie.transport.section.loge.cabine | s1 <> s1 implies s1.prix = s2.prix)
+        </div>
+        <br/>
+        <h4>Le client peut reserver une cabine disponible pour un itineraire donné </h4>
+        <div>
+          context Cabine :: inv :<br/>
+          <span class="tab">&nbsp;</span>pre : self.Loge.etat = Etat::Libre<br/>
+          <span class="tab">&nbsp;</span>post : self.Loge.etat = Etat::Reserve
+        </div>
+        <br/>
+        <h4>Une compagnie de croisière est identifiée par moins de six caractères uniques à chaque compagnie. </h4>
+        <div>
+          context CroisiereCie inv:<br/>
+          <span class="tab">&nbsp;</span>self.compagnie.id.size() < 6<br/>
+          <span class="tab">&nbsp;</span>self.compagnie -> isUnique(id)
+        </div>
+        <br/>
+        <h4>Un paquebot peut etre assigne a plusieurs itineraires tant qu'ils ne se chevauchent pas</h4>
+        <div>
+          context Paquebot inv:<br/>
+          <span class="tab">&nbsp;</span>not self.itineraires->exists(itin1, itin2 | [ (itin1.positionDepart->union(itin1.suitePort)) -> intersection 	(itin2.positionDepartt->union(itin2.suitePort)) ]->isEmpty())
+        </div>
       </div>
 
       <h2><b>Diagramme de paquet</b></h2>
