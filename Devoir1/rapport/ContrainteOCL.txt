@@ -1,5 +1,5 @@
 Manque : 
-	 Un paquebot peut etre assigne a plusieurs itineraires tant qu'ils ne se chevauchent pas
+	 
 
 /*------------------ Regles pour les avions ----------------------*/
 
@@ -91,4 +91,8 @@ Post : self.placeTrajet.etatPlace = RESERVE
 	context CroisiereCie 
 		inv: self.compagnie.id.size() < 6
 		inv: self.compagnie -> isUnique(id)
+
+- Un paquebot peut etre assigne a plusieurs itineraires tant qu'ils ne se chevauchent pas
+	context Paquebot:
+	inv: not self.itineraires->exists(itin1, itin2 | [ (itin1.positionDepart->union(itin1.suitePort)) -> intersection 	(itin2.positionDepartt->union(itin2.suitePort)) ]->isEmpty())
 		
