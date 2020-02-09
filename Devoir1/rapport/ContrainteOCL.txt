@@ -1,6 +1,5 @@
-Manque : Une compagnie de croisière est identifiée par moins de six caractères uniques à chaque compagnie.
+Manque : 
 	 Un paquebot peut etre assigne a plusieurs itineraires tant qu'ils ne se chevauchent pas
-	 Une ligne de train est identifiée par moins de six caractères uniques à chaque ligne.
 
 /*------------------ Regles pour les avions ----------------------*/
 
@@ -54,7 +53,10 @@ Post : self.placeTrajet.etatPlace = RESERVE
 
 - Partage la meme regle OCL que pour un avion pour la reservation de siege
 
-
+- Une ligne de train est identifiée par moins de six caractères uniques à chaque ligne.
+	context FerroviaireCie
+		inv: self.compagnie.id.size() < 6
+		inv: self.compagnie -> isUnique(id)
 
 /*-------------------- Regle navigation ---------------------------*/
 
@@ -84,3 +86,9 @@ Post : self.placeTrajet.etatPlace = RESERVE
 	context Cabine :: inv :
 		pre : self.Loge.etat = Etat::Libre
 		post : self.Loge.etat = Etat::Reserve
+		
+- Une compagnie de croisière est identifiée par moins de six caractères uniques à chaque compagnie.
+	context CroisiereCie 
+		inv: self.compagnie.id.size() < 6
+		inv: self.compagnie -> isUnique(id)
+		
