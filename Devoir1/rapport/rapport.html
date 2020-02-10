@@ -3,16 +3,13 @@
 <html>
   <head>
     <title>IFT3911 - Devoir 1 - Systeme de Reservation de Voyages</title>
-
     <meta charset="UTF-8" />
-
     <link
       rel="stylesheet"
       href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
       integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO"
       crossorigin="anonymous"
     />
-
     <link
       href="https://fonts.googleapis.com/css?family=Fira+Sans"
       rel="stylesheet"
@@ -23,7 +20,6 @@
     />
     <link rel="stylesheet" href="rapport.css" />
   </head>
-
   <body>
     <div class="container">
       <header class="headerStyle">
@@ -38,7 +34,7 @@
         <div class="row">
           <div class="col-lg-2">Gabriel TO</div>
           <div class="col-lg-1">0050</div>
-          <div class="col-lg-4">aaa@live.ca</div>
+          <div class="col-lg-4">gabriel.to@umontral.ca</div>
           <div class="col-lg-2">Temps de travail : 25h</div>
         </div>
         <div class="row">
@@ -181,9 +177,10 @@
       <div>
         Au fur et a mesure de notre rafinnement vers la version finale du devoir, nous nous sommes apercus
         que certains elements diminuaient la cohesion des operations qui sont demandees dans l'enonce. Nous avons
-        finit par supprimet le paquet <em>GUI</em>et <em>Listeners</em> du diagramme de paquets. 
+        finit par supprimet le paquet <em>GUI</em> et <em>Listeners</em> du diagramme de paquets. 
         <hr />
-        <img src="conceptionDomaine/diagrammes/diagramme_paquet.jpg" />
+        <img src="conceptionDomaine/diagrammes/diagramme_paquet_revise.jpg" />
+        <a href="conceptionDomaine/diagrammes/diagramme_paquet_(old).jpg">Ancienne version ici</a>
       </div>
       <hr />
       <h2><b>Diagrammes de sequence du domaine</b></h2>
@@ -209,32 +206,24 @@
       </div>
       <h2><b>Diagramme de classe du conceptuel</b></h2>
       <div>
-        <img src="conceptionDomaine/diagrammes/diagramme_classe.jpg" />
+        <img src="conceptionDomaine/diagrammes/diagram_class_concept.jpg" />
       </div>
       <h2><b>Diagrammes de sequence de conception</b></h2>
       <div>
         <hr />
         <h3>Payer un siege</h3>
-        <img src="../imagesDesign/diagrammes de séquence_collaboration(ChangerDateReservation)Design.jpg" />
-        <hr />
-        <h3>Connexion au systeme</h3>
-        <img src="../imagesDesign/diagrammes de séquence_collaboration(ChangerVolReservation)Design.jpg" />
+        <img src="designLogiciel/sequences/payer_siege.jpg" />
         <hr />
         <h3>Reserver un siege</h3>
-        <img src="../imagesDesign/diagrammes de séquence_collaboration(ChangerSiegeReservation)Design.jpg" />
+        <img src="designLogiciel/sequences/ReserverLoge.jpg" />
         <hr />
         <h3>Verifier Itineraire</h3>
-        <img src="../imagesDesign/diagrammes de séquence_collaboration(payer un siège)Design.jpg" />
+        <img src="designLogiciel/sequences/itineraire_aerien.png" />
         <hr />
-        
-
-
       <h2><b>Diagramme de classe du design</b></h2>
       <div>
-        bla bla sur le choix de l'architecture, suppositions, etc...
-        <img src="designLogiciel/diagramme_class_design.jpg" />
+        <img src="designLogiciel/classes/diagramme_class_design.jpg" />
       </div>
-
       <h2><b>Contraintes OCL</b></h2>
       <div>
         <h4>L'aéroport de départ et d'arrivée sont différents</h4>
