@@ -1,0 +1,849 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<pnml>
+    <net>
+        <token id="Default" red="0" green="0" blue="0"/>
+        <place id="vert_1">
+            <graphics>
+                <position x="535.0" y="536.0"/>
+            </graphics>
+            <name>
+                <value>P4</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <capacity>
+                <value>0</value>
+            </capacity>
+            <initialMarking>
+                <graphics>
+                    <offset x="0.0" y="0.0"/>
+                </graphics>
+                <value></value>
+            </initialMarking>
+        </place>
+        <place id="source_mtl">
+            <graphics>
+                <position x="322.0" y="518.0"/>
+            </graphics>
+            <name>
+                <value>P2</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <capacity>
+                <value>0</value>
+            </capacity>
+            <initialMarking>
+                <graphics>
+                    <offset x="0.0" y="0.0"/>
+                </graphics>
+                <value>Default,1</value>
+            </initialMarking>
+        </place>
+        <place id="vert_2">
+            <graphics>
+                <position x="1138.0" y="446.0"/>
+            </graphics>
+            <name>
+                <value>P2</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <capacity>
+                <value>0</value>
+            </capacity>
+            <initialMarking>
+                <graphics>
+                    <offset x="0.0" y="0.0"/>
+                </graphics>
+                <value></value>
+            </initialMarking>
+        </place>
+        <place id="signal_vert_1">
+            <graphics>
+                <position x="673.0" y="616.0"/>
+            </graphics>
+            <name>
+                <value>P10</value>
+                <graphics>
+                    <offset x="35.0" y="-10.0"/>
+                </graphics>
+            </name>
+            <capacity>
+                <value>0</value>
+            </capacity>
+            <initialMarking>
+                <graphics>
+                    <offset x="0.0" y="0.0"/>
+                </graphics>
+                <value></value>
+            </initialMarking>
+        </place>
+        <place id="signal_vert_2">
+            <graphics>
+                <position x="661.0" y="859.0"/>
+            </graphics>
+            <name>
+                <value>P7</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <capacity>
+                <value>0</value>
+            </capacity>
+            <initialMarking>
+                <graphics>
+                    <offset x="0.0" y="0.0"/>
+                </graphics>
+                <value></value>
+            </initialMarking>
+        </place>
+        <place id="buffer_2">
+            <graphics>
+                <position x="987.0" y="306.0"/>
+            </graphics>
+            <name>
+                <value>P1</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <capacity>
+                <value>0</value>
+            </capacity>
+            <initialMarking>
+                <graphics>
+                    <offset x="0.0" y="0.0"/>
+                </graphics>
+                <value></value>
+            </initialMarking>
+        </place>
+        <place id="buffer_1">
+            <graphics>
+                <position x="436.0" y="448.0"/>
+            </graphics>
+            <name>
+                <value>P5</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <capacity>
+                <value>0</value>
+            </capacity>
+            <initialMarking>
+                <graphics>
+                    <offset x="0.0" y="0.0"/>
+                </graphics>
+                <value></value>
+            </initialMarking>
+        </place>
+        <place id="jaune_2">
+            <graphics>
+                <position x="976.0" y="604.0"/>
+            </graphics>
+            <name>
+                <value>P2</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <capacity>
+                <value>0</value>
+            </capacity>
+            <initialMarking>
+                <graphics>
+                    <offset x="0.0" y="0.0"/>
+                </graphics>
+                <value></value>
+            </initialMarking>
+        </place>
+        <place id="rouge_2">
+            <graphics>
+                <position x="1139.0" y="641.0"/>
+            </graphics>
+            <name>
+                <value>P1</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <capacity>
+                <value>0</value>
+            </capacity>
+            <initialMarking>
+                <graphics>
+                    <offset x="0.0" y="0.0"/>
+                </graphics>
+                <value>Default,2</value>
+            </initialMarking>
+        </place>
+        <place id="rouge_1">
+            <graphics>
+                <position x="532.0" y="770.0"/>
+            </graphics>
+            <name>
+                <value>P3</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <capacity>
+                <value>0</value>
+            </capacity>
+            <initialMarking>
+                <graphics>
+                    <offset x="0.0" y="0.0"/>
+                </graphics>
+                <value>Default,2</value>
+            </initialMarking>
+        </place>
+        <place id="jaune_1">
+            <graphics>
+                <position x="435.0" y="698.0"/>
+            </graphics>
+            <name>
+                <value>P6</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <capacity>
+                <value>0</value>
+            </capacity>
+            <initialMarking>
+                <graphics>
+                    <offset x="0.0" y="0.0"/>
+                </graphics>
+                <value></value>
+            </initialMarking>
+        </place>
+        <place id="FUCKING BROKEN">
+            <graphics>
+                <position x="1630.0" y="768.0"/>
+            </graphics>
+            <name>
+                <value>P8</value>
+                <graphics>
+                    <offset x="-11.0" y="32.0"/>
+                </graphics>
+            </name>
+            <capacity>
+                <value>0</value>
+            </capacity>
+            <initialMarking>
+                <graphics>
+                    <offset x="0.0" y="0.0"/>
+                </graphics>
+                <value>Default,0</value>
+            </initialMarking>
+        </place>
+        <place id="Tunnel_1_voie">
+            <graphics>
+                <position x="663.0" y="345.0"/>
+            </graphics>
+            <name>
+                <value>P0</value>
+                <graphics>
+                    <offset x="53.0" y="56.0"/>
+                </graphics>
+            </name>
+            <capacity>
+                <value>0</value>
+            </capacity>
+            <initialMarking>
+                <graphics>
+                    <offset x="0.0" y="0.0"/>
+                </graphics>
+                <value></value>
+            </initialMarking>
+        </place>
+        <place id="source-sud">
+            <graphics>
+                <position x="833.0" y="509.0"/>
+            </graphics>
+            <name>
+                <value>P1</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <capacity>
+                <value>0</value>
+            </capacity>
+            <initialMarking>
+                <graphics>
+                    <offset x="0.0" y="0.0"/>
+                </graphics>
+                <value>Default,1</value>
+            </initialMarking>
+        </place>
+        <transition id="transition_rouge_1">
+            <graphics>
+                <position x="444.0" y="770.0"/>
+            </graphics>
+            <name>
+                <value>T2</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <infiniteServer>
+                <value>false</value>
+            </infiniteServer>
+            <timed>
+                <value>false</value>
+            </timed>
+            <priority>
+                <value>1</value>
+            </priority>
+            <orientation>
+                <value>0</value>
+            </orientation>
+            <rate>
+                <value>1</value>
+            </rate>
+        </transition>
+        <transition id="sortie_sud">
+            <graphics>
+                <position x="843.0" y="436.0"/>
+            </graphics>
+            <name>
+                <value>T6</value>
+                <graphics>
+                    <offset x="-23.0" y="21.0"/>
+                </graphics>
+            </name>
+            <infiniteServer>
+                <value>false</value>
+            </infiniteServer>
+            <timed>
+                <value>false</value>
+            </timed>
+            <priority>
+                <value>1</value>
+            </priority>
+            <orientation>
+                <value>0</value>
+            </orientation>
+            <rate>
+                <value>1</value>
+            </rate>
+        </transition>
+        <transition id="transition_rouge_2">
+            <graphics>
+                <position x="1084.0" y="741.0"/>
+            </graphics>
+            <name>
+                <value>T0</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <infiniteServer>
+                <value>false</value>
+            </infiniteServer>
+            <timed>
+                <value>false</value>
+            </timed>
+            <priority>
+                <value>1</value>
+            </priority>
+            <orientation>
+                <value>0</value>
+            </orientation>
+            <rate>
+                <value>1</value>
+            </rate>
+        </transition>
+        <transition id="transition_jaune_1">
+            <graphics>
+                <position x="444.0" y="599.0"/>
+            </graphics>
+            <name>
+                <value>T5</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <infiniteServer>
+                <value>false</value>
+            </infiniteServer>
+            <timed>
+                <value>false</value>
+            </timed>
+            <priority>
+                <value>1</value>
+            </priority>
+            <orientation>
+                <value>0</value>
+            </orientation>
+            <rate>
+                <value>1</value>
+            </rate>
+        </transition>
+        <transition id="entree_mtl">
+            <graphics>
+                <position x="545.0" y="448.0"/>
+            </graphics>
+            <name>
+                <value>T4</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <infiniteServer>
+                <value>false</value>
+            </infiniteServer>
+            <timed>
+                <value>false</value>
+            </timed>
+            <priority>
+                <value>1</value>
+            </priority>
+            <orientation>
+                <value>0</value>
+            </orientation>
+            <rate>
+                <value>1</value>
+            </rate>
+        </transition>
+        <transition id="transition_vert_1">
+            <graphics>
+                <position x="544.0" y="616.0"/>
+            </graphics>
+            <name>
+                <value>T3</value>
+                <graphics>
+                    <offset x="99.0" y="55.0"/>
+                </graphics>
+            </name>
+            <infiniteServer>
+                <value>false</value>
+            </infiniteServer>
+            <timed>
+                <value>false</value>
+            </timed>
+            <priority>
+                <value>1</value>
+            </priority>
+            <orientation>
+                <value>0</value>
+            </orientation>
+            <rate>
+                <value>1</value>
+            </rate>
+        </transition>
+        <transition id="transition_vert_2">
+            <graphics>
+                <position x="1149.0" y="554.0"/>
+            </graphics>
+            <name>
+                <value>T2</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <infiniteServer>
+                <value>false</value>
+            </infiniteServer>
+            <timed>
+                <value>false</value>
+            </timed>
+            <priority>
+                <value>1</value>
+            </priority>
+            <orientation>
+                <value>0</value>
+            </orientation>
+            <rate>
+                <value>1</value>
+            </rate>
+        </transition>
+        <transition id="produire_mtl">
+            <graphics>
+                <position x="331.0" y="657.0"/>
+            </graphics>
+            <name>
+                <value>T7</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <infiniteServer>
+                <value>false</value>
+            </infiniteServer>
+            <timed>
+                <value>false</value>
+            </timed>
+            <priority>
+                <value>1</value>
+            </priority>
+            <orientation>
+                <value>0</value>
+            </orientation>
+            <rate>
+                <value>1</value>
+            </rate>
+        </transition>
+        <transition id="sortie_mtl">
+            <graphics>
+                <position x="331.0" y="191.0"/>
+            </graphics>
+            <name>
+                <value>T0</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <infiniteServer>
+                <value>false</value>
+            </infiniteServer>
+            <timed>
+                <value>false</value>
+            </timed>
+            <priority>
+                <value>1</value>
+            </priority>
+            <orientation>
+                <value>0</value>
+            </orientation>
+            <rate>
+                <value>1</value>
+            </rate>
+        </transition>
+        <transition id="transition_jaune_2">
+            <graphics>
+                <position x="986.0" y="444.0"/>
+            </graphics>
+            <name>
+                <value>T1</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <infiniteServer>
+                <value>false</value>
+            </infiniteServer>
+            <timed>
+                <value>false</value>
+            </timed>
+            <priority>
+                <value>1</value>
+            </priority>
+            <orientation>
+                <value>0</value>
+            </orientation>
+            <rate>
+                <value>1</value>
+            </rate>
+        </transition>
+        <transition id="produire_sud">
+            <graphics>
+                <position x="843.0" y="616.0"/>
+            </graphics>
+            <name>
+                <value>T8</value>
+                <graphics>
+                    <offset x="83.0" y="7.0"/>
+                </graphics>
+            </name>
+            <infiniteServer>
+                <value>false</value>
+            </infiniteServer>
+            <timed>
+                <value>false</value>
+            </timed>
+            <priority>
+                <value>1</value>
+            </priority>
+            <orientation>
+                <value>0</value>
+            </orientation>
+            <rate>
+                <value>1</value>
+            </rate>
+        </transition>
+        <transition id="entree_sud">
+            <graphics>
+                <position x="1018.0" y="174.0"/>
+            </graphics>
+            <name>
+                <value>T1</value>
+                <graphics>
+                    <offset x="-5.0" y="35.0"/>
+                </graphics>
+            </name>
+            <infiniteServer>
+                <value>false</value>
+            </infiniteServer>
+            <timed>
+                <value>false</value>
+            </timed>
+            <priority>
+                <value>1</value>
+            </priority>
+            <orientation>
+                <value>0</value>
+            </orientation>
+            <rate>
+                <value>1</value>
+            </rate>
+        </transition>
+        <arc id="T4 TO P0" source="entree_mtl" target="Tunnel_1_voie">
+            <arcpath id="" x="555.0" y="463.0" curvePoint="false"/>
+            <arcpath id="" x="666.0" y="369.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+        <arc id="T5 TO P6" source="transition_jaune_1" target="jaune_1">
+            <arcpath id="" x="449.0" y="629.0" curvePoint="false"/>
+            <arcpath id="" x="450.0" y="698.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,2</value>
+            </inscription>
+        </arc>
+        <arc id="entree_sud TO P1" source="entree_sud" target="buffer_2">
+            <arcpath id="" x="1023.0" y="204.0" curvePoint="false"/>
+            <arcpath id="" x="1004.0" y="306.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,2</value>
+            </inscription>
+        </arc>
+        <arc id="produire_sud TO rouge_2" source="produire_sud" target="rouge_2">
+            <arcpath id="" x="848.0" y="646.0" curvePoint="false"/>
+            <arcpath id="" x="846.0" y="814.0" curvePoint="false"/>
+            <arcpath id="" x="1156.0" y="811.0" curvePoint="false"/>
+            <arcpath id="" x="1154.0" y="671.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+        <arc id="transition_rouge_2 TO signal_vert_1" source="transition_rouge_2" target="signal_vert_1">
+            <arcpath id="" x="1089.0" y="771.0" curvePoint="false"/>
+            <arcpath id="" x="1090.0" y="845.0" curvePoint="false"/>
+            <arcpath id="" x="745.0" y="846.0" curvePoint="false"/>
+            <arcpath id="" x="750.0" y="632.0" curvePoint="false"/>
+            <arcpath id="" x="703.0" y="631.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+        <arc id="T0 TO P2" source="sortie_mtl" target="source_mtl">
+            <arcpath id="" x="336.0" y="221.0" curvePoint="false"/>
+            <arcpath id="" x="337.0" y="518.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+        <arc id="T1 TO P0" source="entree_sud" target="Tunnel_1_voie">
+            <arcpath id="" x="1018.0" y="189.0" curvePoint="false"/>
+            <arcpath id="" x="691.0" y="353.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+        <arc id="entree_mtl TO buffer_1" source="entree_mtl" target="buffer_1">
+            <arcpath id="" x="545.0" y="463.0" curvePoint="false"/>
+            <arcpath id="" x="466.0" y="463.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,2</value>
+            </inscription>
+        </arc>
+        <arc id="T7 TO P3" source="produire_mtl" target="rouge_1">
+            <arcpath id="" x="336.0" y="687.0" curvePoint="false"/>
+            <arcpath id="" x="335.0" y="842.0" curvePoint="false"/>
+            <arcpath id="" x="547.0" y="841.0" curvePoint="false"/>
+            <arcpath id="" x="547.0" y="800.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+        <arc id="T2 TO P7" source="transition_rouge_1" target="signal_vert_2">
+            <arcpath id="" x="449.0" y="800.0" curvePoint="false"/>
+            <arcpath id="" x="450.0" y="871.0" curvePoint="false"/>
+            <arcpath id="" x="661.0" y="874.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+        <arc id="T3 TO P4" source="transition_vert_1" target="vert_1">
+            <arcpath id="" x="549.0" y="616.0" curvePoint="false"/>
+            <arcpath id="" x="550.0" y="566.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,3</value>
+            </inscription>
+        </arc>
+        <arc id="T1 TO P2" source="transition_jaune_2" target="jaune_2">
+            <arcpath id="" x="991.0" y="474.0" curvePoint="false"/>
+            <arcpath id="" x="991.0" y="604.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,2</value>
+            </inscription>
+        </arc>
+        <arc id="T0 TO rouge_2" source="transition_rouge_2" target="rouge_2">
+            <arcpath id="" x="1089.0" y="741.0" curvePoint="false"/>
+            <arcpath id="" x="1145.0" y="668.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+        <arc id="T6 TO P1" source="sortie_sud" target="source-sud">
+            <arcpath id="" x="848.0" y="466.0" curvePoint="false"/>
+            <arcpath id="" x="848.0" y="509.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+        <arc id="T2 TO P2" source="transition_vert_2" target="vert_2">
+            <arcpath id="" x="1154.0" y="554.0" curvePoint="false"/>
+            <arcpath id="" x="1153.0" y="476.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,3</value>
+            </inscription>
+        </arc>
+        <arc id="T2 TO P3" source="transition_rouge_1" target="rouge_1">
+            <arcpath id="" x="454.0" y="785.0" curvePoint="false"/>
+            <arcpath id="" x="532.0" y="785.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+        <arc id="P6 TO T2" source="jaune_1" target="transition_rouge_1">
+            <arcpath id="" x="450.0" y="728.0" curvePoint="false"/>
+            <arcpath id="" x="449.0" y="770.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,2</value>
+            </inscription>
+        </arc>
+        <arc id="P1 TO T8" source="source-sud" target="produire_sud">
+            <arcpath id="" x="848.0" y="539.0" curvePoint="false"/>
+            <arcpath id="" x="847.0" y="616.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+        <arc id="P4 TO T4" source="vert_1" target="entree_mtl">
+            <arcpath id="" x="550.0" y="536.0" curvePoint="false"/>
+            <arcpath id="" x="550.0" y="478.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,3</value>
+            </inscription>
+        </arc>
+        <arc id="P0 TO T0" source="Tunnel_1_voie" target="sortie_mtl">
+            <arcpath id="" x="664.0" y="354.0" curvePoint="false"/>
+            <arcpath id="" x="341.0" y="206.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+        <arc id="P1 TO T2" source="rouge_2" target="transition_vert_2">
+            <arcpath id="" x="1154.0" y="641.0" curvePoint="false"/>
+            <arcpath id="" x="1154.0" y="584.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+        <arc id="P5 TO T5" source="buffer_1" target="transition_jaune_1">
+            <arcpath id="" x="451.0" y="478.0" curvePoint="false"/>
+            <arcpath id="" x="449.0" y="599.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,2</value>
+            </inscription>
+        </arc>
+        <arc id="P1 TO T1" source="buffer_2" target="transition_jaune_2">
+            <arcpath id="" x="1001.0" y="336.0" curvePoint="false"/>
+            <arcpath id="" x="991.0" y="444.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,2</value>
+            </inscription>
+        </arc>
+        <arc id="P0 TO T6" source="Tunnel_1_voie" target="sortie_sud">
+            <arcpath id="" x="691.0" y="367.0" curvePoint="false"/>
+            <arcpath id="" x="843.0" y="451.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+        <arc id="P2 TO T1" source="vert_2" target="entree_sud">
+            <arcpath id="" x="1146.0" y="448.0" curvePoint="false"/>
+            <arcpath id="" x="1023.0" y="204.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,3</value>
+            </inscription>
+        </arc>
+        <arc id="signal_vert_2 TO transition_vert_2" source="signal_vert_2" target="transition_vert_2">
+            <arcpath id="" x="691.0" y="874.0" curvePoint="false"/>
+            <arcpath id="" x="1219.0" y="874.0" curvePoint="false"/>
+            <arcpath id="" x="1218.0" y="570.0" curvePoint="false"/>
+            <arcpath id="" x="1159.0" y="569.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+        <arc id="P10 TO T3" source="signal_vert_1" target="transition_vert_1">
+            <arcpath id="" x="673.0" y="631.0" curvePoint="false"/>
+            <arcpath id="" x="554.0" y="631.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+        <arc id="P2 TO T0" source="jaune_2" target="transition_rouge_2">
+            <arcpath id="" x="991.0" y="634.0" curvePoint="false"/>
+            <arcpath id="" x="990.0" y="756.0" curvePoint="false"/>
+            <arcpath id="" x="1084.0" y="756.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,2</value>
+            </inscription>
+        </arc>
+        <arc id="P3 TO T3" source="rouge_1" target="transition_vert_1">
+            <arcpath id="" x="547.0" y="770.0" curvePoint="false"/>
+            <arcpath id="" x="549.0" y="646.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,2</value>
+            </inscription>
+        </arc>
+        <arc id="P2 TO T7" source="source_mtl" target="produire_mtl">
+            <arcpath id="" x="337.0" y="548.0" curvePoint="false"/>
+            <arcpath id="" x="336.0" y="657.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+    </net>
+</pnml>
