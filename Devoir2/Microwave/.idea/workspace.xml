@@ -2,16 +2,9 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="f4d27a8f-fb1f-42df-a7ac-df45ac629324" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Microwave.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.classpath" beforeDir="false" afterPath="$PROJECT_DIR$/.classpath" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/microwave_0.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/microwave_0.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/model/microwave.sct" beforeDir="false" afterPath="$PROJECT_DIR$/model/microwave.sct" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microwave/MicrowaveApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/microwave/MicrowaveApp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microwave/RuntimeService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/microwave/RuntimeService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microwave/TimerService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/microwave/TimerService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microwave/microwave/IMicrowaveStatemachine.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/microwave/microwave/IMicrowaveStatemachine.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/microwave/microwave/MicrowaveStatemachine.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/microwave/microwave/MicrowaveStatemachine.java" afterDir="false" />
     </list>
     <ignored path="$PROJECT_DIR$/bin/" />
@@ -25,11 +18,12 @@
     <session id="-502226688">
       <usages-collector id="statistics.lifecycle.project">
         <counts>
-          <entry key="project.closed" value="2" />
+          <entry key="project.closed" value="3" />
           <entry key="project.open.time.0" value="1" />
           <entry key="project.open.time.10" value="1" />
+          <entry key="project.open.time.5" value="1" />
           <entry key="project.open.time.7" value="1" />
-          <entry key="project.opened" value="3" />
+          <entry key="project.opened" value="4" />
         </counts>
       </usages-collector>
       <usages-collector id="statistics.file.extensions.open">
@@ -50,7 +44,7 @@
         <entry file="file://$PROJECT_DIR$/src/microwave/MicrowaveApp.java">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="390">
-              <caret line="46" column="1" lean-forward="true" selection-start-line="46" selection-start-column="1" selection-end-line="46" selection-end-column="1" />
+              <caret line="46" column="1" selection-start-line="46" selection-start-column="1" selection-end-line="46" selection-end-column="1" />
             </state>
           </provider>
         </entry>
@@ -58,8 +52,8 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/src/microwave/microwave/MicrowaveStatemachine.java">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="1269">
-              <caret line="283" column="11" selection-start-line="283" selection-start-column="11" selection-end-line="283" selection-end-column="11" />
+            <state relative-caret-position="4650">
+              <caret line="316" column="11" selection-start-line="316" selection-start-column="11" selection-end-line="316" selection-end-column="11" />
               <folding>
                 <element signature="imports" expanded="true" />
                 <element signature="e#1584#1585#0" expanded="true" />
@@ -93,8 +87,8 @@
     </option>
   </component>
   <component name="ProjectFrameBounds">
-    <option name="x" value="541" />
-    <option name="y" value="193" />
+    <option name="x" value="493" />
+    <option name="y" value="175" />
     <option name="width" value="1609" />
     <option name="height" value="1009" />
   </component>
@@ -106,8 +100,8 @@
       <foldersAlwaysOnTop value="true" />
     </navigator>
     <panes>
-      <pane id="Scope" />
       <pane id="PackagesPane" />
+      <pane id="Scope" />
       <pane id="ProjectPane">
         <subPane>
           <expand>
@@ -222,10 +216,10 @@
     </todo-panel>
   </component>
   <component name="ToolWindowManager">
-    <frame x="541" y="193" width="1609" height="1009" extended-state="0" />
+    <frame x="493" y="175" width="1609" height="1009" extended-state="0" />
     <editor active="true" />
     <layout>
-      <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.2373963" />
+      <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.23994894" />
       <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
       <window_info id="Designer" order="2" />
       <window_info id="Capture Tool" order="3" />
@@ -260,17 +254,17 @@
     <option name="myLimit" value="2678400000" />
   </component>
   <component name="editorHistoryManager">
-    <entry file="file://$PROJECT_DIR$/src/microwave/MicrowaveUI.java">
+    <entry file="file://$PROJECT_DIR$/src/microwave/MicrowaveApp.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="120">
-          <caret line="46" column="39" selection-start-line="46" selection-start-column="39" selection-end-line="46" selection-end-column="39" />
+        <state relative-caret-position="390">
+          <caret line="46" column="1" selection-start-line="46" selection-start-column="1" selection-end-line="46" selection-end-column="1" />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/src/microwave/microwave/MicrowaveStatemachine.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="1269">
-          <caret line="283" column="11" selection-start-line="283" selection-start-column="11" selection-end-line="283" selection-end-column="11" />
+        <state relative-caret-position="4650">
+          <caret line="316" column="11" selection-start-line="316" selection-start-column="11" selection-end-line="316" selection-end-column="11" />
           <folding>
             <element signature="imports" expanded="true" />
             <element signature="e#1584#1585#0" expanded="true" />
@@ -281,10 +275,10 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/src/microwave/MicrowaveApp.java">
+    <entry file="file://$PROJECT_DIR$/src/microwave/MicrowaveUI.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="390">
-          <caret line="46" column="1" lean-forward="true" selection-start-line="46" selection-start-column="1" selection-end-line="46" selection-end-column="1" />
+        <state relative-caret-position="120">
+          <caret line="46" column="39" selection-start-line="46" selection-start-column="39" selection-end-line="46" selection-end-column="39" />
         </state>
       </provider>
     </entry>
