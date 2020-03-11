@@ -128,6 +128,8 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		microwave_IncrementTimer,
 		microwave_pauseCook,
 		microwave_waitResume,
+		microwave_System,
+		microwave_idle,
 		$NullState$
 	};
 	
@@ -291,6 +293,12 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 				case microwave_waitResume:
 					microwave_waitResume_react(true);
 					break;
+				case microwave_System:
+					microwave_System_react(true);
+					break;
+				case microwave_idle:
+					microwave_idle_react(true);
+					break;
 			default:
 				// $NullState$
 			}
@@ -383,6 +391,10 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 			return stateVector[0] == State.microwave_pauseCook;
 		case microwave_waitResume:
 			return stateVector[0] == State.microwave_waitResume;
+		case microwave_System:
+			return stateVector[0] == State.microwave_System;
+		case microwave_idle:
+			return stateVector[0] == State.microwave_idle;
 		default:
 			return false;
 		}
@@ -472,20 +484,34 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		sCInterface.operationCallback.clearDisplay();
 		
 		sCInterface.operationCallback.closeDoor();
+		
+		sCInterface.operationCallback.clearDisplay();
+		
+		sCInterface.operationCallback.closeDoor();
 	}
 	
 	/* Entry action for state 'Operation'. */
 	private void entryAction_Microwave_Operation() {
+		sCInterface.operationCallback.openDoor();
+		
 		sCInterface.operationCallback.openDoor();
 	}
 	
 	/* Entry action for state 'DoorClosed'. */
 	private void entryAction_Microwave_DoorClosed() {
 		sCInterface.operationCallback.closeDoor();
+		
+		sCInterface.operationCallback.closeDoor();
 	}
 	
 	/* Entry action for state 'SelectHighCook'. */
 	private void entryAction_Microwave_SelectHighCook() {
+		sCInterface.operationCallback.clearDisplay();
+		
+		sCInterface.operationCallback.display("High");
+		
+		sCInterface.setPower(1);
+		
 		sCInterface.operationCallback.clearDisplay();
 		
 		sCInterface.operationCallback.display("High");
@@ -500,10 +526,18 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		sCInterface.operationCallback.display("Low");
 		
 		sCInterface.setPower(2);
+		
+		sCInterface.operationCallback.clearDisplay();
+		
+		sCInterface.operationCallback.display("Low");
+		
+		sCInterface.setPower(2);
 	}
 	
 	/* Entry action for state 'timer'. */
 	private void entryAction_Microwave_timer() {
+		sCInterface.operationCallback.displayTime(getTimeValue());
+		
 		sCInterface.operationCallback.displayTime(getTimeValue());
 	}
 	
@@ -512,6 +546,12 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		timer.setTimer(this, 0, (1 * 1000), false);
 		
 		timer.setTimer(this, 1, (getTimeValue() * 1000), false);
+		
+		setTimeValue((timeValue - 1));
+		
+		sCInterface.operationCallback.displayTime(getTimeValue());
+		
+		sCInterface.operationCallback.cook();
 		
 		setTimeValue((timeValue - 1));
 		
@@ -531,6 +571,16 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		sCInterface.operationCallback.display("Finished");
 		
 		setNumDigits(0);
+		
+		sCInterface.operationCallback.stopCook();
+		
+		sCInterface.operationCallback.beepOn();
+		
+		sCInterface.operationCallback.clearDisplay();
+		
+		sCInterface.operationCallback.display("Finished");
+		
+		setNumDigits(0);
 	}
 	
 	/* Entry action for state 'clearCook'. */
@@ -538,10 +588,20 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		sCInterface.operationCallback.clearDisplay();
 		
 		sCInterface.setPower(0);
+		
+		sCInterface.operationCallback.clearDisplay();
+		
+		sCInterface.setPower(0);
 	}
 	
 	/* Entry action for state 'IncrementTimer'. */
 	private void entryAction_Microwave_IncrementTimer() {
+		setTimeValue((timeValue * 10));
+		
+		setTimeValue((timeValue + sCInterface.getDigitValue()));
+		
+		setNumDigits((numDigits + 1));
+		
 		setTimeValue((timeValue * 10));
 		
 		setTimeValue((timeValue + sCInterface.getDigitValue()));
@@ -558,6 +618,14 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		sCInterface.operationCallback.clearDisplay();
 		
 		sCInterface.operationCallback.display("waiting");
+		
+		sCInterface.operationCallback.stopCook();
+		
+		sCInterface.operationCallback.openDoor();
+		
+		sCInterface.operationCallback.clearDisplay();
+		
+		sCInterface.operationCallback.display("waiting");
 	}
 	
 	/* Entry action for state 'waitResume'. */
@@ -567,15 +635,32 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		sCInterface.operationCallback.closeDoor();
 		
 		sCInterface.operationCallback.displayTime(getTimeValue());
+		
+		sCInterface.operationCallback.clearDisplay();
+		
+		sCInterface.operationCallback.closeDoor();
+		
+		sCInterface.operationCallback.displayTime(getTimeValue());
+	}
+	
+	/* Entry action for state 'idle'. */
+	private void entryAction_Microwave_idle() {
+		sCInterface.operationCallback.openDoor();
+		
+		sCInterface.operationCallback.stopCook();
 	}
 	
 	/* Exit action for state 'SelectHighCook'. */
 	private void exitAction_Microwave_SelectHighCook() {
 		sCInterface.operationCallback.clearDisplay();
+		
+		sCInterface.operationCallback.clearDisplay();
 	}
 	
 	/* Exit action for state 'SelectLowCook'. */
 	private void exitAction_Microwave_SelectLowCook() {
+		sCInterface.operationCallback.clearDisplay();
+		
 		sCInterface.operationCallback.clearDisplay();
 	}
 	
@@ -586,11 +671,20 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		timer.unsetTimer(this, 1);
 		
 		sCInterface.raiseStop();
+		
+		sCInterface.raiseStop();
 	}
 	
 	/* Exit action for state 'Done'. */
 	private void exitAction_Microwave_Done() {
 		setTimeValue(0);
+		
+		setTimeValue(0);
+	}
+	
+	/* Exit action for state 'idle'. */
+	private void exitAction_Microwave_idle() {
+		sCInterface.operationCallback.closeDoor();
 	}
 	
 	/* 'default' enter sequence for state Init */
@@ -687,6 +781,19 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		entryAction_Microwave_waitResume();
 		nextStateIndex = 0;
 		stateVector[0] = State.microwave_waitResume;
+	}
+	
+	/* 'default' enter sequence for state System */
+	private void enterSequence_Microwave_System_default() {
+		nextStateIndex = 0;
+		stateVector[0] = State.microwave_System;
+	}
+	
+	/* 'default' enter sequence for state idle */
+	private void enterSequence_Microwave_idle_default() {
+		entryAction_Microwave_idle();
+		nextStateIndex = 0;
+		stateVector[0] = State.microwave_idle;
 	}
 	
 	/* 'default' enter sequence for region Microwave */
@@ -786,6 +893,20 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		stateVector[0] = State.$NullState$;
 	}
 	
+	/* Default exit sequence for state System */
+	private void exitSequence_Microwave_System() {
+		nextStateIndex = 0;
+		stateVector[0] = State.$NullState$;
+	}
+	
+	/* Default exit sequence for state idle */
+	private void exitSequence_Microwave_idle() {
+		nextStateIndex = 0;
+		stateVector[0] = State.$NullState$;
+		
+		exitAction_Microwave_idle();
+	}
+	
 	/* Default exit sequence for region Microwave */
 	private void exitSequence_Microwave() {
 		switch (stateVector[0]) {
@@ -830,6 +951,12 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 			break;
 		case microwave_waitResume:
 			exitSequence_Microwave_waitResume();
+			break;
+		case microwave_System:
+			exitSequence_Microwave_System();
+			break;
+		case microwave_idle:
+			exitSequence_Microwave_idle();
 			break;
 		default:
 			break;
@@ -1108,6 +1235,38 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 				if (sCInterface.start) {
 					exitSequence_Microwave_waitResume();
 					enterSequence_Microwave_Cook_default();
+				} else {
+					did_transition = false;
+				}
+			}
+		}
+		return did_transition;
+	}
+	
+	private boolean microwave_System_react(boolean try_transition) {
+		boolean did_transition = try_transition;
+		
+		if (try_transition) {
+			if (react()==false) {
+				if (sCInterface.open) {
+					exitSequence_Microwave_System();
+					enterSequence_Microwave_idle_default();
+				} else {
+					did_transition = false;
+				}
+			}
+		}
+		return did_transition;
+	}
+	
+	private boolean microwave_idle_react(boolean try_transition) {
+		boolean did_transition = try_transition;
+		
+		if (try_transition) {
+			if (react()==false) {
+				if (sCInterface.close) {
+					exitSequence_Microwave_idle();
+					enterSequence_Microwave_System_default();
 				} else {
 					did_transition = false;
 				}
