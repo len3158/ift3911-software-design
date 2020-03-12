@@ -133,19 +133,20 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		microwave_System_Idle_FlashDisplayandBeep,
 		microwave_System_Idle_FlashDisplayandBeep_flashBeep_BeepOff,
 		microwave_System_Idle_FlashDisplayandBeep_flashBeep_BeepOn,
-		microwave_System_Idle_Cook,
+		microwave_System_Idle_CoockState,
+		microwave_System_Idle_CoockState_coocking_Cook,
 		microwave_DoorOpen,
 		$NullState$
 	};
 	
-	private State[] historyVector = new State[2];
+	private State[] historyVector = new State[3];
 	private final State[] stateVector = new State[1];
 	
 	private int nextStateIndex;
 	
 	private ITimer timer;
 	
-	private final boolean[] timeEvents = new boolean[6];
+	private final boolean[] timeEvents = new boolean[7];
 	
 	private Queue<Runnable> internalEventQueue = new LinkedList<Runnable>();
 	private boolean done;
@@ -220,7 +221,7 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		for (int i = 0; i < 1; i++) {
 			stateVector[i] = State.$NullState$;
 		}
-		for (int i = 0; i < 2; i++) {
+		for (int i = 0; i < 3; i++) {
 			historyVector[i] = State.$NullState$;
 		}
 		clearEvents();
@@ -324,8 +325,8 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 				case microwave_System_Idle_FlashDisplayandBeep_flashBeep_BeepOn:
 					microwave_System_Idle_FlashDisplayandBeep_flashBeep_BeepOn_react(true);
 					break;
-				case microwave_System_Idle_Cook:
-					microwave_System_Idle_Cook_react(true);
+				case microwave_System_Idle_CoockState_coocking_Cook:
+					microwave_System_Idle_CoockState_coocking_Cook_react(true);
 					break;
 				case microwave_DoorOpen:
 					microwave_DoorOpen_react(true);
@@ -424,7 +425,7 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 			return stateVector[0] == State.microwave_waitResume;
 		case microwave_System:
 			return stateVector[0].ordinal() >= State.
-					microwave_System.ordinal()&& stateVector[0].ordinal() <= State.microwave_System_Idle_Cook.ordinal();
+					microwave_System.ordinal()&& stateVector[0].ordinal() <= State.microwave_System_Idle_CoockState_coocking_Cook.ordinal();
 		case microwave_System_Idle_IdleState:
 			return stateVector[0] == State.microwave_System_Idle_IdleState;
 		case microwave_System_Idle_FlashDisplayandBeep:
@@ -434,8 +435,11 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 			return stateVector[0] == State.microwave_System_Idle_FlashDisplayandBeep_flashBeep_BeepOff;
 		case microwave_System_Idle_FlashDisplayandBeep_flashBeep_BeepOn:
 			return stateVector[0] == State.microwave_System_Idle_FlashDisplayandBeep_flashBeep_BeepOn;
-		case microwave_System_Idle_Cook:
-			return stateVector[0] == State.microwave_System_Idle_Cook;
+		case microwave_System_Idle_CoockState:
+			return stateVector[0].ordinal() >= State.
+					microwave_System_Idle_CoockState.ordinal()&& stateVector[0].ordinal() <= State.microwave_System_Idle_CoockState_coocking_Cook.ordinal();
+		case microwave_System_Idle_CoockState_coocking_Cook:
+			return stateVector[0] == State.microwave_System_Idle_CoockState_coocking_Cook;
 		case microwave_DoorOpen:
 			return stateVector[0] == State.microwave_DoorOpen;
 		default:
@@ -709,9 +713,20 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		sCInterface.operationCallback.beepOn();
 	}
 	
-	/* Entry action for state 'Cook'. */
-	private void entryAction_Microwave_System_Idle_Cook() {
+	/* Entry action for state 'CoockState'. */
+	private void entryAction_Microwave_System_Idle_CoockState() {
 		timer.setTimer(this, 5, (getTimeValue() * 1000), false);
+	}
+	
+	/* Entry action for state 'Cook'. */
+	private void entryAction_Microwave_System_Idle_CoockState_coocking_Cook() {
+		timer.setTimer(this, 6, (1 * 1000), false);
+		
+		setTimeValue((timeValue - 1));
+		
+		sCInterface.operationCallback.displayTime(getTimeValue());
+		
+		sCInterface.operationCallback.cook();
 	}
 	
 	/* Entry action for state 'DoorOpen'. */
@@ -768,9 +783,16 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		timer.unsetTimer(this, 4);
 	}
 	
-	/* Exit action for state 'Cook'. */
-	private void exitAction_Microwave_System_Idle_Cook() {
+	/* Exit action for state 'CoockState'. */
+	private void exitAction_Microwave_System_Idle_CoockState() {
 		timer.unsetTimer(this, 5);
+	}
+	
+	/* Exit action for state 'Cook'. */
+	private void exitAction_Microwave_System_Idle_CoockState_coocking_Cook() {
+		timer.unsetTimer(this, 6);
+		
+		sCInterface.raiseStop();
 	}
 	
 	/* Exit action for state 'DoorOpen'. */
@@ -907,13 +929,20 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		historyVector[1] = stateVector[0];
 	}
 	
-	/* 'default' enter sequence for state Cook */
-	private void enterSequence_Microwave_System_Idle_Cook_default() {
-		entryAction_Microwave_System_Idle_Cook();
-		nextStateIndex = 0;
-		stateVector[0] = State.microwave_System_Idle_Cook;
-		
+	/* 'default' enter sequence for state CoockState */
+	private void enterSequence_Microwave_System_Idle_CoockState_default() {
+		entryAction_Microwave_System_Idle_CoockState();
+		enterSequence_Microwave_System_Idle_CoockState_coocking_default();
 		historyVector[0] = stateVector[0];
+	}
+	
+	/* 'default' enter sequence for state Cook */
+	private void enterSequence_Microwave_System_Idle_CoockState_coocking_Cook_default() {
+		entryAction_Microwave_System_Idle_CoockState_coocking_Cook();
+		nextStateIndex = 0;
+		stateVector[0] = State.microwave_System_Idle_CoockState_coocking_Cook;
+		
+		historyVector[2] = stateVector[0];
 	}
 	
 	/* 'default' enter sequence for state DoorOpen */
@@ -942,8 +971,9 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 			entryAction_Microwave_System_Idle_FlashDisplayandBeep();
 			deepEnterSequence_Microwave_System_Idle_FlashDisplayandBeep_flashBeep();
 			break;
-		case microwave_System_Idle_Cook:
-			enterSequence_Microwave_System_Idle_Cook_default();
+		case microwave_System_Idle_CoockState_coocking_Cook:
+			entryAction_Microwave_System_Idle_CoockState();
+			deepEnterSequence_Microwave_System_Idle_CoockState_coocking();
 			break;
 		default:
 			break;
@@ -963,6 +993,22 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 			break;
 		case microwave_System_Idle_FlashDisplayandBeep_flashBeep_BeepOn:
 			enterSequence_Microwave_System_Idle_FlashDisplayandBeep_flashBeep_BeepOn_default();
+			break;
+		default:
+			break;
+		}
+	}
+	
+	/* 'default' enter sequence for region coocking */
+	private void enterSequence_Microwave_System_Idle_CoockState_coocking_default() {
+		react_Microwave_System_Idle_CoockState_coocking__entry_Default();
+	}
+	
+	/* deep enterSequence with history in child coocking */
+	private void deepEnterSequence_Microwave_System_Idle_CoockState_coocking() {
+		switch (historyVector[2]) {
+		case microwave_System_Idle_CoockState_coocking_Cook:
+			enterSequence_Microwave_System_Idle_CoockState_coocking_Cook_default();
 			break;
 		default:
 			break;
@@ -1094,12 +1140,18 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		exitAction_Microwave_System_Idle_FlashDisplayandBeep_flashBeep_BeepOn();
 	}
 	
+	/* Default exit sequence for state CoockState */
+	private void exitSequence_Microwave_System_Idle_CoockState() {
+		exitSequence_Microwave_System_Idle_CoockState_coocking();
+		exitAction_Microwave_System_Idle_CoockState();
+	}
+	
 	/* Default exit sequence for state Cook */
-	private void exitSequence_Microwave_System_Idle_Cook() {
+	private void exitSequence_Microwave_System_Idle_CoockState_coocking_Cook() {
 		nextStateIndex = 0;
 		stateVector[0] = State.$NullState$;
 		
-		exitAction_Microwave_System_Idle_Cook();
+		exitAction_Microwave_System_Idle_CoockState_coocking_Cook();
 	}
 	
 	/* Default exit sequence for state DoorOpen */
@@ -1166,8 +1218,9 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 			exitSequence_Microwave_System_Idle_FlashDisplayandBeep_flashBeep_BeepOn();
 			exitAction_Microwave_System_Idle_FlashDisplayandBeep();
 			break;
-		case microwave_System_Idle_Cook:
-			exitSequence_Microwave_System_Idle_Cook();
+		case microwave_System_Idle_CoockState_coocking_Cook:
+			exitSequence_Microwave_System_Idle_CoockState_coocking_Cook();
+			exitAction_Microwave_System_Idle_CoockState();
 			break;
 		case microwave_DoorOpen:
 			exitSequence_Microwave_DoorOpen();
@@ -1191,8 +1244,9 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 			exitSequence_Microwave_System_Idle_FlashDisplayandBeep_flashBeep_BeepOn();
 			exitAction_Microwave_System_Idle_FlashDisplayandBeep();
 			break;
-		case microwave_System_Idle_Cook:
-			exitSequence_Microwave_System_Idle_Cook();
+		case microwave_System_Idle_CoockState_coocking_Cook:
+			exitSequence_Microwave_System_Idle_CoockState_coocking_Cook();
+			exitAction_Microwave_System_Idle_CoockState();
 			break;
 		default:
 			break;
@@ -1207,6 +1261,17 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 			break;
 		case microwave_System_Idle_FlashDisplayandBeep_flashBeep_BeepOn:
 			exitSequence_Microwave_System_Idle_FlashDisplayandBeep_flashBeep_BeepOn();
+			break;
+		default:
+			break;
+		}
+	}
+	
+	/* Default exit sequence for region coocking */
+	private void exitSequence_Microwave_System_Idle_CoockState_coocking() {
+		switch (stateVector[0]) {
+		case microwave_System_Idle_CoockState_coocking_Cook:
+			exitSequence_Microwave_System_Idle_CoockState_coocking_Cook();
 			break;
 		default:
 			break;
@@ -1231,6 +1296,11 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 	/* Default react sequence for initial entry  */
 	private void react_Microwave_System_Idle_FlashDisplayandBeep_flashBeep__entry_Default() {
 		enterSequence_Microwave_System_Idle_FlashDisplayandBeep_flashBeep_BeepOff_default();
+	}
+	
+	/* Default react sequence for initial entry  */
+	private void react_Microwave_System_Idle_CoockState_coocking__entry_Default() {
+		enterSequence_Microwave_System_Idle_CoockState_coocking_Cook_default();
 	}
 	
 	private boolean react() {
@@ -1531,7 +1601,7 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 			if (microwave_System_react(try_transition)==false) {
 				if (getCoocking()==1) {
 					exitSequence_Microwave_System_Idle_IdleState();
-					enterSequence_Microwave_System_Idle_Cook_default();
+					enterSequence_Microwave_System_Idle_CoockState_default();
 				} else {
 					did_transition = false;
 				}
@@ -1588,16 +1658,32 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		return did_transition;
 	}
 	
-	private boolean microwave_System_Idle_Cook_react(boolean try_transition) {
+	private boolean microwave_System_Idle_CoockState_react(boolean try_transition) {
 		boolean did_transition = try_transition;
 		
 		if (try_transition) {
 			if (microwave_System_react(try_transition)==false) {
 				if (timeEvents[5]) {
-					exitSequence_Microwave_System_Idle_Cook();
+					exitSequence_Microwave_System_Idle_CoockState();
 					sCInterface.raiseStop();
 					
 					enterSequence_Microwave_System_Idle_FlashDisplayandBeep_default();
+				} else {
+					did_transition = false;
+				}
+			}
+		}
+		return did_transition;
+	}
+	
+	private boolean microwave_System_Idle_CoockState_coocking_Cook_react(boolean try_transition) {
+		boolean did_transition = try_transition;
+		
+		if (try_transition) {
+			if (microwave_System_Idle_CoockState_react(try_transition)==false) {
+				if (timeEvents[6]) {
+					exitSequence_Microwave_System_Idle_CoockState_coocking_Cook();
+					enterSequence_Microwave_System_Idle_CoockState_coocking_Cook_default();
 				} else {
 					did_transition = false;
 				}
