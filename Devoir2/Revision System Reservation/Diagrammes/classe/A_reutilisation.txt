@@ -1,0 +1,23 @@
+Le cœur de notre élément de réutilisation le plus simple à identifier est le contrôleur.
+Puisqu’il gère entre autres toutes les opérations, CRUD a la base de données, nous avions trouvé 
+efficace de l’implémenter comme interface auxquels toutes les entités qui requièrent des entrées ont la base
+de données avec des opérations similaires (seul le type de données change). C’est le principe d’agrégation des
+interfaces.
+
+(insérer capture ecran sur du controleur)
+
+On applique le même type de raisonnement pour les différents types de véhicules qui partagent des éléments
+similaires (comme les sections, sièges, cabines, etc.). On diminue donc le couplage en ne dupliquant pas
+les attributs. Ceci permet d’adhérer au Composite Reuse Principle (CRP). Plutôt que d’avoir trop d’héritage,
+on délègue les opérations propres aux classes plus spécifiques (application), plutôt que d’utiliser l’héritage.
+
+(screencap vehicules)
+
+Pour la section du paiement, nous avons essaye le plus possible des le départ d’appliquer le principe SRP. Chaque
+classe aurait comme attribut si et seulement si ces derniers on a rapport unique avec l’entité qu’ils représentent.
+
+(screencap paiement)
+
+Enfin ici pour l’itinéraire, nous avons le plus possible tente de respecter au maximum LSP. Afin que toutes
+méthodes dans la classe itinéraire soient supportées par les sous-classes (ou les classes dépendantes) qui
+lui sont reliées.
