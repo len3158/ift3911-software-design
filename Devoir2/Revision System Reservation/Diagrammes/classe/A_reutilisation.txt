@@ -21,3 +21,8 @@ classe aurait comme attribut si et seulement si ces derniers on a rapport unique
 Enfin ici pour l’itinéraire, nous avons le plus possible tente de respecter au maximum LSP. Afin que toutes
 méthodes dans la classe itinéraire soient supportées par les sous-classes (ou les classes dépendantes) qui
 lui sont reliées.
+
+
+Et pour le prix sur la sections, nous avons decide de mettre le prix directement dans la classe Section plutot que de dupliquer les attributs prix comme ils etaient presents dans la classe siege et cabine
+
+(screencap prix section)
