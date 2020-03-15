@@ -1,3 +1,30 @@
 - Suppression du paquet "Listeners" pour rester coherent avec le diagramme
 de classes
 
+On retrouve dans le package GUI toutes les classes relatives a la gestion
+des interface du SRGV
+
+Reservation regroupe toutes les classes regroupant les antites "actives".
+C'est a dire toutes les entitees qui ont un liens de pret ou de loin avec
+la reservation, les classes qui peveunt initier et qui font partie de la 
+sequence cle du processus de reservation. (donc cartes de credit, paiement,
+transactions etc...)
+
+On retrouve le meme concept pour le paquet "localisation". Comme dans un
+modele entite association, on a essaye de regrouper toutes les classes ayant
+des fonctionalitees similaires a la maniere des attributs similaires d'une
+entite. 
+
+
+Le controleur regroupe toutes les classe et interfaces qui vont envoyer les
+informations CRUD a la base de donnees. Favorisant la reutilisation et
+l'aggregation des interfaces.
+
+Quand au paquet section, on a essaye au maximum d'avoir un paquet le plus
+stable possible. Pouvant servir de base au reste du modele. Les elements qui
+peuvent changer le plus frequemment font parti du domaine de fondation :
+c'est a dire les prix des sieges, sections, loges, ainsi que dans quel etat
+une reservation peut se trouver. On a toutes-fois deplace l'enumeration "etat"
+dans le paquet "reservation" car il y a un plus fort liens cohesif entre l'etat
+d'une reservation et la classe "reservation" elle-meme. Il est donc plus
+simple de regrouper ces deux elements dans le meme paquet.
