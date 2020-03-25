@@ -2,7 +2,7 @@
 
 <html>
   <head>
-    <title>IFT3911 - Devoir 1 - Systeme de Reservation de Voyages</title>
+    <title>IFT3911 - Devoir 2</title>
     <meta charset="UTF-8" />
     <link
       rel="stylesheet"
@@ -56,19 +56,19 @@
           </thead>
           <tbody>
             <tr>
-              <td>Diagramme de cas d'utilisation</td>
+              <td>Tunnel - Réseau de pétri</td>
               <td>X</td>
-              <td></td>
-              <td></td>
-            </tr>
-            <tr>
-              <td>Diagramme d'activite</td>
-              <td></td>
               <td>X</td>
               <td></td>
             </tr>
             <tr>
-              <td>Diagramme de classes conceptuel</td>
+              <td>Microwave - Application Java</td>
+              <td></td>
+              <td></td>
+              <td>X</td>
+            </tr>
+            <tr>
+              <td>Revision du systeme de Reservation</td>
               <td>X</td>
               <td>X</td>
               <td>X</td>
@@ -106,17 +106,16 @@
               <td>X</td>
               <td></td>
             </tr>
-            
             <tr>
               <td>Diagramme de paquets</td>
-              <td>X</td>
+              <td></td>
               <td></td>
               <td>X</td>
             </tr>
             <tr>
               <td>Contraintes OCL</td>
-              <td>X</td>
-              <td>X</td>
+              <td></td>
+              <td></td>
               <td>X</td>
             </tr>
             <tr>
@@ -132,7 +131,7 @@
               <td>X</td>
             </tr>
             <tr>
-              <td>Redaction du rapport</td>
+              <td>Rédaction du rapport</td>
               <td>X</td>
               <td>X</td>
               <td>X</td>
@@ -140,12 +139,36 @@
           </tbody>
         </table>
       </div>
-
-      <br />
-
-      <h2><b>Evaluation des besoins</b></h2>
       <div>
-        <a href="http://www-ens.iro.umontreal.ca/~syriani/courses/IFT3911-2020H/A1/A1.html">Énoncé</a>
+        <a href="http://www-ens.iro.umontreal.ca/~syriani/courses/IFT3911-2020H/A2/A2.html">Énoncé</a>
+      </div>
+      <br />
+      <h2><b>Hypothèse</b></h2>
+      <div>
+        On a supposé qu'une une ligne ferroviaire est detenue par une compagnie
+        ferroviaire (pas comme le systeme français par exemple, dont le reseau
+        est detenu par l'état), et cette meme ligne offre plusieurs itinéraires.
+        (Cela permet de simplifier le traitement des lignes car on était pas sur
+        dans l'énoncé) Normes Numero de vol :
+        <a href="https://en.wikipedia.org/wiki/Flight_number#Conventions">Flight number Conventions (wikipedia)</a><br>
+        On a prefere adopter une approche plus centralisee sur les operation d'ajout/suppression/modification des donnees.
+        Nous avons suppose que les donnees se trouvent evidemment dans une base de donnee centrale, alors nous avons
+        voulu le plus possible normaliser et centraliser les operations qui reviennent soit frequemment dans le modele,
+        soit qui feront directement appel a la base de donnees.<br>
+      
+      </div>
+      <h2><b>Réseau de pétrit - Tunnel</b></h2>
+      <div>
+        On a effectué le réseau de maniere itérative. On est partit du modele le plus simple décrit par l'énonce (comme ce
+        qui était recommandé), puis on a intégré les élements plus complexes.
+        <br><img src="Tunnel/tunnel_simple.png"/><br>
+        En s'inspirant des exemples vu en cours, on a ensuite ajoute une version producteur/consommateur, puisque la 
+        consigne indique qu'il y a toujours une voiture qui arrive a l'entree du tunnel cote Montréal et coté Rive-Sud.
+        <br><img src="Tunnel/tunnel_simple_consommateur.png"/><br>
+        Enfin on integre le systeme de gestion de circulation : <br>
+        <img src="Tunnel/tunnel_complet_corrige.png"/>
+
+
       </div>
       <h2><b>Cas d'utilisation</b></h2>
       Diagramme de cas d'utilisations permettant d'avoir une vue d'ensemble des acteurs, des cas des elements
@@ -156,22 +179,6 @@
               <img src="conceptionDomaine/cu_et_scenarios/cas_utilisation.jpg" />
             </div>
       <hr />
-      <h2><b>Hypothèse</b></h2>
-      <div>
-        On a supposé qu'une une ligne ferroviaire est detenue par une compagnie
-        ferroviaire (pas comme le systeme français par exemple, dont le reseau
-        est detenu par l'état), et cette meme ligne offre plusieurs itinéraires.
-        (Cela permet de simplifier le traitement des lignes car on était pas sur
-        dans l'énoncé) Normes Numero de vol :
-        <a href="https://en.wikipedia.org/wiki/Flight_number#Conventions"
-          >Flight number Conventions (wikipedia)</a
-        ><br>
-        On a prefere adopter une approche plus centralisee sur les operation d'ajout/suppression/modification des donnees.
-        Nous avons suppose que les donnees se trouvent evidemment dans une base de donnee centrale, alors nous avons
-        voulu le plus possible normaliser et centraliser les operations qui reviennent soit frequemment dans le modele,
-        soit qui feront directement appel a la base de donnees.<br>
-
-      </div>
       <hr />
       <h2><b>Diagramme de paquet</b></h2>
       <div>

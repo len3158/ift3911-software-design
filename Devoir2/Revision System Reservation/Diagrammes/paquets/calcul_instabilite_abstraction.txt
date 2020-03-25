@@ -1,0 +1,50 @@
+Rappel Instabilité: Ce = nb dependences sortantes package
+	 Ca = nb dependences entrantes package
+ 
+I = ce / ca + ce
+
+Rappel Abstraction : Nc = nb classes totales dans le package
+		      Na = nb classes abstraites dans le package
+A = Na / Nc 
+
+On a eu besoin de reprendre des classes abstraites car les relations
+n'étaient pas bonnes
+
+Paquet GUI : 
+
+I = 2 / 0 + 2 = 1
+A = 0 / 4 = 0
+
+Paquet Reservation : 
+
+I = 1 / 3 + 1 = 0.25
+A = 0
+
+Paquet TransportType :
+
+I = 1 / 2 + 1 = 0.33
+A = 0
+
+Paquet section : 
+
+I = 0 / 1 + 0 = 0
+A = 0
+
+Paquet Localisation :
+
+I = 1 / 2 + 1 = 0.33
+A = 0
+
+Paquet Controleur :
+
+I = 4 / 1 + 4 = 0.8
+A = 1 / 9 = 0.111
+
+
+On a pas plus de classes abstraites car, non seulement la plupart des classes représentent
+deja une entité (notre modele essaie le plus possible de diminuer le couplage, comme on
+le voit dans le diagramme de paquet, entre les différents paquets), de plus, les interfaces
+sont les elements les plus appropriés pour le contrôleur (paquet qui est probablement, le 
+plus susceptible d'avoir des classes abstraites compte tenu des relations entre les classes
+dans notre modele).
+
