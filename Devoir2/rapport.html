@@ -167,6 +167,11 @@
         <br><img src="Tunnel/tunnel_simple_consommateur.png"/><br>
         Enfin on integre le systeme de gestion de circulation : <br>
         <img src="Tunnel/tunnel_complet_corrige.png"/>
+        <br> Une des faiblesses de notre design est que une voiture dans le tunnel, peut y faire demi-tour et sortir
+        "du meme cote" ou cette dernire est retree. Par exemple, une voiture qui rentre "cote rive-sud", une fois dans 
+        le tunnel (donc dans l'element "Tunnel_1_voie"), peut ressortir vers le puit "sorti_sud". On a pas voulu alourdir
+        plus le graphe, ce qui rendais complexe les calculs pour montrer qu'il ne peut pas y avoir de famine dans notre
+        réseau de pétri.
 
 
       </div>
