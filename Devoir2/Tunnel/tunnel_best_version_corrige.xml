@@ -46,6 +46,26 @@ l'entree.</text>
                 <value></value>
             </initialMarking>
         </place>
+        <place id="Source_sud">
+            <graphics>
+                <position x="833.0" y="523.0"/>
+            </graphics>
+            <name>
+                <value>P1</value>
+                <graphics>
+                    <offset x="-22.0" y="25.0"/>
+                </graphics>
+            </name>
+            <capacity>
+                <value>0</value>
+            </capacity>
+            <initialMarking>
+                <graphics>
+                    <offset x="0.0" y="0.0"/>
+                </graphics>
+                <value></value>
+            </initialMarking>
+        </place>
         <place id="signal_vert_1">
             <graphics>
                 <position x="673.0" y="616.0"/>
@@ -144,6 +164,26 @@ l'entree.</text>
                     <offset x="0.0" y="0.0"/>
                 </graphics>
                 <value></value>
+            </initialMarking>
+        </place>
+        <place id="Source_mtl">
+            <graphics>
+                <position x="279.0" y="570.0"/>
+            </graphics>
+            <name>
+                <value>P0</value>
+                <graphics>
+                    <offset x="-13.0" y="7.0"/>
+                </graphics>
+            </name>
+            <capacity>
+                <value>0</value>
+            </capacity>
+            <initialMarking>
+                <graphics>
+                    <offset x="0.0" y="0.0"/>
+                </graphics>
+                <value>Default,0</value>
             </initialMarking>
         </place>
         <place id="rouge_2">
@@ -656,7 +696,7 @@ l'entree.</text>
         </arc>
         <arc id="T0 TO rouge_2" source="transition_rouge_2" target="rouge_2">
             <arcpath id="" x="1089.0" y="741.0" curvePoint="false"/>
-            <arcpath id="" x="1145.0" y="668.0" curvePoint="false"/>
+            <arcpath id="" x="1146.0" y="669.0" curvePoint="false"/>
             <type value="normal"/>
             <inscription>
                 <value>Default,1</value>
@@ -672,6 +712,15 @@ l'entree.</text>
         </arc>
         <arc id="T2 TO P3" source="transition_rouge_1" target="rouge_1">
             <arcpath id="" x="454.0" y="785.0" curvePoint="false"/>
+            <arcpath id="" x="532.0" y="785.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+        <arc id="P1 TO produire_sud" source="Source_sud" target="produire_sud">
+            <arcpath id="" x="848.0" y="553.0" curvePoint="false"/>
+            <arcpath id="" x="848.0" y="616.0" curvePoint="false"/>
             <type value="normal"/>
             <inscription>
                 <value>Default,1</value>
@@ -734,7 +783,7 @@ l'entree.</text>
             </inscription>
         </arc>
         <arc id="P2 TO T1" source="vert_2" target="entree_sud">
-            <arcpath id="" x="1146.0" y="448.0" curvePoint="false"/>
+            <arcpath id="" x="1147.0" y="447.0" curvePoint="false"/>
             <arcpath id="" x="1023.0" y="204.0" curvePoint="false"/>
             <type value="normal"/>
             <inscription>
@@ -754,6 +803,14 @@ l'entree.</text>
         <arc id="P10 TO T3" source="signal_vert_1" target="transition_vert_1">
             <arcpath id="" x="673.0" y="631.0" curvePoint="false"/>
             <arcpath id="" x="554.0" y="631.0" curvePoint="false"/>
+            <type value="normal"/>
+            <inscription>
+                <value>Default,1</value>
+            </inscription>
+        </arc>
+        <arc id="P0 TO produire_mtl" source="Source_mtl" target="produire_mtl">
+            <arcpath id="" x="301.0" y="599.0" curvePoint="false"/>
+            <arcpath id="" x="336.0" y="657.0" curvePoint="false"/>
             <type value="normal"/>
             <inscription>
                 <value>Default,1</value>

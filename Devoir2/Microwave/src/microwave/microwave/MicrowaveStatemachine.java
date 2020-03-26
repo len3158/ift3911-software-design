@@ -134,6 +134,7 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		microwave_System_digitButtonController_IncrementTimer,
 		microwave_System_digitButtonController_waitForStart,
 		microwave_System_digitButtonController_done,
+		microwave_System_digitButtonController_waitTimerPress,
 		microwave_DoorController,
 		microwave_DoorController_DoorIdle_DoorOpenIdle,
 		microwave_DoorController_DoorIdle_readyInterruptOpen,
@@ -154,7 +155,6 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 	private Queue<Runnable> internalEventQueue = new LinkedList<Runnable>();
 	private boolean doneCooking;
 	private boolean startCooking;
-	private boolean selectingNumber;
 	private boolean clearState;
 	private boolean done;
 	private boolean updateScreen;
@@ -191,6 +191,17 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 	}
 	
 	
+	private long timerIsPressed;
+	
+	protected long getTimerIsPressed() {
+		return timerIsPressed;
+	}
+	
+	protected void setTimerIsPressed(long value) {
+		this.timerIsPressed = value;
+	}
+	
+	
 	public MicrowaveStatemachine() {
 		sCInterface = new SCInterfaceImpl();
 	}
@@ -219,6 +230,8 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		setNumDigits(0);
 		
 		setCooking(0);
+		
+		setTimerIsPressed(0);
 	}
 	
 	public void enter() {
@@ -307,6 +320,9 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 				case microwave_System_digitButtonController_done:
 					microwave_System_digitButtonController_done_react(true);
 					break;
+				case microwave_System_digitButtonController_waitTimerPress:
+					microwave_System_digitButtonController_waitTimerPress_react(true);
+					break;
 				case microwave_DoorController_DoorIdle_DoorOpenIdle:
 					microwave_DoorController_DoorIdle_DoorOpenIdle_react(true);
 					break;
@@ -367,7 +383,6 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		sCInterface.clearEvents();
 		doneCooking = false;
 		startCooking = false;
-		selectingNumber = false;
 		clearState = false;
 		done = false;
 		updateScreen = false;
@@ -392,7 +407,7 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 			return stateVector[0] == State.microwave_Init;
 		case microwave_System:
 			return stateVector[0].ordinal() >= State.
-					microwave_System.ordinal()&& stateVector[0].ordinal() <= State.microwave_System_digitButtonController_done.ordinal();
+					microwave_System.ordinal()&& stateVector[0].ordinal() <= State.microwave_System_digitButtonController_waitTimerPress.ordinal();
 		case microwave_System_Idle_DoorInterrupt:
 			return stateVector[0] == State.microwave_System_Idle_DoorInterrupt;
 		case microwave_System_Idle_clearActivity:
@@ -431,6 +446,8 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 			return stateVector[4] == State.microwave_System_digitButtonController_waitForStart;
 		case microwave_System_digitButtonController_done:
 			return stateVector[4] == State.microwave_System_digitButtonController_done;
+		case microwave_System_digitButtonController_waitTimerPress:
+			return stateVector[4] == State.microwave_System_digitButtonController_waitTimerPress;
 		case microwave_DoorController:
 			return stateVector[0].ordinal() >= State.
 					microwave_DoorController.ordinal()&& stateVector[0].ordinal() <= State.microwave_DoorController_DoorWaiting_readyInterruptOpenWait.ordinal();
@@ -491,16 +508,6 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		internalEventQueue.add( new Runnable() {
 			@Override public void run() {
 				startCooking = true;					
-				singleCycle();
-			}
-		});
-	}
-	
-	private void raiseSelectingNumber() {
-	
-		internalEventQueue.add( new Runnable() {
-			@Override public void run() {
-				selectingNumber = true;					
 				singleCycle();
 			}
 		});
@@ -596,6 +603,8 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		sCInterface.setPower(0);
 		
 		setNumDigits(0);
+		
+		setTimerIsPressed(0);
 	}
 	
 	/* Entry action for state 'Cook'. */
@@ -665,6 +674,11 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		sCInterface.operationCallback.display("Low");
 		
 		sCInterface.setPower(2);
+	}
+	
+	/* Entry action for state 'noButtonPressed'. */
+	private void entryAction_Microwave_System_digitButtonController_noButtonPressed() {
+		setTimerIsPressed(1);
 	}
 	
 	/* Entry action for state 'IncrementTimer'. */
@@ -848,6 +862,7 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 	
 	/* 'default' enter sequence for state noButtonPressed */
 	private void enterSequence_Microwave_System_digitButtonController_noButtonPressed_default() {
+		entryAction_Microwave_System_digitButtonController_noButtonPressed();
 		nextStateIndex = 4;
 		stateVector[4] = State.microwave_System_digitButtonController_noButtonPressed;
 	}
@@ -869,6 +884,12 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 	private void enterSequence_Microwave_System_digitButtonController_done_default() {
 		nextStateIndex = 4;
 		stateVector[4] = State.microwave_System_digitButtonController_done;
+	}
+	
+	/* 'default' enter sequence for state waitTimerPress */
+	private void enterSequence_Microwave_System_digitButtonController_waitTimerPress_default() {
+		nextStateIndex = 4;
+		stateVector[4] = State.microwave_System_digitButtonController_waitTimerPress;
 	}
 	
 	/* 'default' enter sequence for state DoorController */
@@ -1099,6 +1120,12 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		stateVector[4] = State.$NullState$;
 	}
 	
+	/* Default exit sequence for state waitTimerPress */
+	private void exitSequence_Microwave_System_digitButtonController_waitTimerPress() {
+		nextStateIndex = 4;
+		stateVector[4] = State.$NullState$;
+	}
+	
 	/* Default exit sequence for state DoorController */
 	private void exitSequence_Microwave_DoorController() {
 		exitSequence_Microwave_DoorController_DoorIdle();
@@ -1221,6 +1248,9 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		case microwave_System_digitButtonController_done:
 			exitSequence_Microwave_System_digitButtonController_done();
 			break;
+		case microwave_System_digitButtonController_waitTimerPress:
+			exitSequence_Microwave_System_digitButtonController_waitTimerPress();
+			break;
 		default:
 			break;
 		}
@@ -1336,6 +1366,9 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		case microwave_System_digitButtonController_done:
 			exitSequence_Microwave_System_digitButtonController_done();
 			break;
+		case microwave_System_digitButtonController_waitTimerPress:
+			exitSequence_Microwave_System_digitButtonController_waitTimerPress();
+			break;
 		default:
 			break;
 		}
@@ -1411,7 +1444,7 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 	
 	/* Default react sequence for initial entry  */
 	private void react_Microwave_System_digitButtonController__entry_Default() {
-		enterSequence_Microwave_System_digitButtonController_noButtonPressed_default();
+		enterSequence_Microwave_System_digitButtonController_waitTimerPress_default();
 	}
 	
 	/* Default react sequence for initial entry  */
@@ -1623,7 +1656,7 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 				exitSequence_Microwave_System_selectPower_HighCookSelected();
 				enterSequence_Microwave_System_selectPower_LowCookSelected_default();
 			} else {
-				if (sCInterface.digit) {
+				if (sCInterface.timer) {
 					exitSequence_Microwave_System_selectPower_HighCookSelected();
 					enterSequence_Microwave_System_selectPower_WaitForDuration_default();
 				} else {
@@ -1642,7 +1675,7 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 				exitSequence_Microwave_System_selectPower_LowCookSelected();
 				enterSequence_Microwave_System_selectPower_HighCookSelected_default();
 			} else {
-				if (sCInterface.digit) {
+				if (sCInterface.timer) {
 					exitSequence_Microwave_System_selectPower_LowCookSelected();
 					enterSequence_Microwave_System_selectPower_WaitForDuration_default();
 				} else {
@@ -1743,6 +1776,20 @@ public class MicrowaveStatemachine implements IMicrowaveStatemachine {
 		
 		if (try_transition) {
 			did_transition = false;
+		}
+		return did_transition;
+	}
+	
+	private boolean microwave_System_digitButtonController_waitTimerPress_react(boolean try_transition) {
+		boolean did_transition = try_transition;
+		
+		if (try_transition) {
+			if (sCInterface.timer) {
+				exitSequence_Microwave_System_digitButtonController_waitTimerPress();
+				enterSequence_Microwave_System_digitButtonController_noButtonPressed_default();
+			} else {
+				did_transition = false;
+			}
 		}
 		return did_transition;
 	}

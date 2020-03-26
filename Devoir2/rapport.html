@@ -156,7 +156,7 @@
         voulu le plus possible normaliser et centraliser les operations qui reviennent soit frequemment dans le modele,
         soit qui feront directement appel a la base de donnees.<br>
       
-      </div>
+      </div><hr>
       <h2><b>Réseau de pétrit - Tunnel</b></h2>
       <div>
         On a effectué le réseau de maniere itérative. On est partit du modele le plus simple décrit par l'énonce (comme ce
@@ -165,26 +165,55 @@
         En s'inspirant des exemples vu en cours, on a ensuite ajoute une version producteur/consommateur, puisque la 
         consigne indique qu'il y a toujours une voiture qui arrive a l'entree du tunnel cote Montréal et coté Rive-Sud.
         <br><img src="Tunnel/tunnel_simple_consommateur.png"/><br>
-        Enfin on integre le systeme de gestion de circulation : <br>
+        Enfin on integre le systeme de gestion de circulation (inspire de l'exemple du policier vu en classe) : <br>
         <img src="Tunnel/tunnel_complet_corrige.png"/>
         <br> Une des faiblesses de notre design est que une voiture dans le tunnel, peut y faire demi-tour et sortir
         "du meme cote" ou cette dernire est retree. Par exemple, une voiture qui rentre "cote rive-sud", une fois dans 
         le tunnel (donc dans l'element "Tunnel_1_voie"), peut ressortir vers le puit "sorti_sud". On a pas voulu alourdir
         plus le graphe, ce qui rendais complexe les calculs pour montrer qu'il ne peut pas y avoir de famine dans notre
-        réseau de pétri.
-
-
-      </div>
-      <h2><b>Cas d'utilisation</b></h2>
-      Diagramme de cas d'utilisations permettant d'avoir une vue d'ensemble des acteurs, des cas des elements
-      et de leurs relations avec les acteurs.
-      <br />
-            <div>
-              <hr />
-              <img src="conceptionDomaine/cu_et_scenarios/cas_utilisation.jpg" />
-            </div>
-      <hr />
-      <hr />
+        réseau de pétri. <br>
+        Une autre est que l'on pense qu'il est possible que le feux ne passe pas au rouge rapidement, des lors qu'une 
+        voiture est sortie du tunnel. C'est plus une approche basee sur le temps (on laisse suffisemment d'etapes pour 
+        que la voiture est le temps de quitter le tunnel, avant de changer l'etat du feu de circulation).<br>
+      </div><br>
+      <h3><b>Réseau de pétrit - Justifications</b></h3>
+      <div>
+        - Le réseau n'est pas borné puisque comme evoque dans l'enonce, il y a un flux continu de voiture a chaque entree
+        du tunnel (presence de 𝜔).<br>
+        - Il n'y a pas non plus de situation d'interblocage puisqu'il n'existe pas de noeuds terminaux.<br>
+        - Il n'y a pas non plus de situation d'equité puisque "produire_mtl","produire_sud", "sortie_mtl" et "sortie_sud"
+        peuvent etre franchie en tout temps, sans aucune incidence sur les autres transitions du réseau de pétri.<br>
+        - "produire_mtl" et "produire_sud" sont toutes deux L3-vivantes.<br>
+        - Le reseau n'est pas securitaire (ne contient pas que des 0 et des 1). Le point critique viens du systeme de
+        feux de circulations. Au meme instant, on a une transaction qui initie deux actions : le feux passe au vert, et
+        la voiture entre dans le tunnel. Le second point critique est lorsque le feux transition du jaune au rouge. Au moment
+        de cette transition, on envoie le signal a l'autre cote du tunnel qui permet a l'autre feu de signalisation de passer
+        du rouge au vert (pour chaque cote du tunnel donc).<br><br>
+        <h4><b>Conservation</b></h4><br>
+        Comme nous avons vu dans l'analyse de conservation dans le cours (exemple d'arrivee de processus dans le
+        processeur).
+          M(vert_1) = 3<br>
+          M(vert_2) = 3
+          M(vert_1) + M(vert_2) + M(Tunnel_1_voie) = 3<br><br>
+        <h3><b>Arbre de couverture</b></h3>
+        - Il ne peut pas y avoir de famine car non seulement il n'y a pas d'etat terminal, ni d'interblocage, de plus
+        il n'y a pas de cycle cours (une sequence qui revient dans un meme etat fermee par une seule transition).
+        Pour revenir dans un meme etat, il faut imperativement que deux conditions soient reunies, c'est-a-dire que
+        une nouvelle voiture est entree dans le systeme, et que la precedente voiture qui etait dans le tunnel, ait quitte 
+        ce dernier.<br><br>
+        <img src="Tunnel/arbre_couverture.jpg" />
+      <hr>
+      </div><br>
+      <h2><b>Statechart: Four à micro-onde</b></h2>
+      Nous sommes parvenus a implementer toutes les fonctionnalités du micro-ondes, cependant, remarquez que sous MacOs, 
+      le bouton "Timer" n'apparait pas comme il faut. Mais nous n'avons pas remarqué d'impact négatifs dans le comportement
+      du micro-ondes.
+      <br>
+        <div>
+          <hr />
+          <img src="Microwave/Microwave.png" />
+        </div>
+      
       <h2><b>Diagramme de paquet</b></h2>
       <div>
         Au fur et a mesure de notre rafinnement vers la version finale du devoir, nous nous sommes apercus
