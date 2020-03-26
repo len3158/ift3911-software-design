@@ -5,9 +5,6 @@
       <change beforePath="$PROJECT_DIR$/Screen Shot 2020-03-12 at 23.12.35.png" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/images/microwave_0.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/microwave_0.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/model/microwave.sct" beforeDir="false" afterPath="$PROJECT_DIR$/model/microwave.sct" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/microwave/microwave/MicrowaveStatemachine.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/microwave/microwave/MicrowaveStatemachine.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Tunnel/arbre_couverture.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/../Tunnel/arbre_couverture.jpg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Tunnel/tunnel_complet_corrige.png" beforeDir="false" afterPath="$PROJECT_DIR$/../Tunnel/tunnel_complet_corrige.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../rapport.html" beforeDir="false" afterPath="$PROJECT_DIR$/../rapport.html" afterDir="false" />
     </list>
     <ignored path="$PROJECT_DIR$/bin/" />
@@ -21,7 +18,7 @@
     <session id="-502226688">
       <usages-collector id="statistics.lifecycle.project">
         <counts>
-          <entry key="project.closed" value="7" />
+          <entry key="project.closed" value="8" />
           <entry key="project.open.time.0" value="1" />
           <entry key="project.open.time.10" value="1" />
           <entry key="project.open.time.5" value="2" />
@@ -48,7 +45,7 @@
         <entry file="file://$PROJECT_DIR$/src/microwave/MicrowaveApp.java">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="405">
-              <caret line="47" selection-start-line="47" selection-end-line="47" />
+              <caret line="47" lean-forward="true" selection-start-line="47" selection-end-line="47" />
             </state>
           </provider>
         </entry>
@@ -223,7 +220,7 @@
     <frame x="493" y="175" width="1609" height="1009" extended-state="0" />
     <editor active="true" />
     <layout>
-      <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.2527122" />
+      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.2527122" />
       <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
       <window_info id="Designer" order="2" />
       <window_info id="Capture Tool" order="3" />
@@ -233,7 +230,7 @@
       <window_info id="Favorites" order="7" side_tool="true" />
       <window_info anchor="bottom" id="Message" order="0" />
       <window_info anchor="bottom" id="Find" order="1" />
-      <window_info active="true" anchor="bottom" id="Run" order="2" visible="true" weight="0.3293348" />
+      <window_info anchor="bottom" id="Run" order="2" weight="0.3293348" />
       <window_info anchor="bottom" id="Debug" order="3" weight="0.3991276" />
       <window_info anchor="bottom" id="Cvs" order="4" weight="0.25" />
       <window_info anchor="bottom" id="Inspection" order="5" weight="0.4" />
@@ -261,7 +258,7 @@
     <entry file="file://$PROJECT_DIR$/src/microwave/MicrowaveApp.java">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="405">
-          <caret line="47" selection-start-line="47" selection-end-line="47" />
+          <caret line="47" lean-forward="true" selection-start-line="47" selection-end-line="47" />
         </state>
       </provider>
     </entry>

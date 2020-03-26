@@ -207,14 +207,47 @@
       <h2><b>Statechart: Four à micro-onde</b></h2>
       Nous sommes parvenus a implementer toutes les fonctionnalités du micro-ondes, cependant, remarquez que sous MacOs, 
       le bouton "Timer" n'apparait pas comme il faut. Mais nous n'avons pas remarqué d'impact négatifs dans le comportement
-      du micro-ondes.
+      du micro-ondes.<br>
+      Autre note : toutes les actions demandent un double clique pour etre prises en compte. Malheureusement on a pas
+      su trouver d'ou venait le probleme.<br>
+      Nous avons utilisé une transition temporelle (p.ex. after 1s), et avons donc enlevé le commentaire 
+      de la ligne 36 de la Microwave/src/microwave/MicrowaveApp.java.<br>
+      Enfin, le timer permet d'entrer un temps en secondes (du genre 98:76). Ce n'est pas tres réaliste, mais la consigne
+      ne demandait pas spécifiquement de faire attention a ce détail. On a préféré passer outre (on peut penser que l'on entre
+      le temps de cuisson en secondes ?) et se concentrer sur d'autres éléments plus importants.<br>
+      Si nous ne nous sommes pas trompés, le comportement de ce micro-ondes est identique a celui de la vie réelle. 
+      Il y a donc certaines séquences d'actions qui nous sont venus naturellement et avons décidé de les implémenter
+      de cette maniere.
       <br>
         <div>
           <hr />
           <img src="Microwave/Microwave.png" />
         </div>
-      
-      <h2><b>Diagramme de paquet</b></h2>
+      <br> Encore une fois comme recommandé dans l'énoncé et pour nous aider dans la prise en main de Yakindu SCT,
+      nous avons réalisé le statchart de maniere itérative. En voici donc la premiere version :<br>
+      <img src="Microwave/microwave_simple.png"/>
+      <br> Evidemment cette version bien que fonctionnelle n'est pas du tout cohésive, elle ne gerait pas non plus 
+      l'interruption a tout moment de la cuisson lorsque l'utilisateur ouvre la porte.<br>
+      Voici donc une version plus appropriée :
+      <img src="Microwave/microwave_statechart.png" />
+      <br> (partie non visible sur l'image tout en bas a droite)<br>
+      <img src="Microwave/microwave_statechart_manquant.png" />
+      <br> Version qui est donc plus cohésive et qui est plus facile a modifier en cas de changements.
+      <br><h4><b>Variables internes ajoutees :</b></h4><br>
+      <ul style="font-family: 'Courier New', Courier;">
+        <li>var timeValue : integer = 0 //Pour accumuler le temps saisit par l'utilisateur</li>
+        <li>var numDigits : integer = 0 //récupérer la valeur du bouton "digit" pressé (puisque l'event envoie boolen au systeme)</li>
+        <li>var cooking : integer = 0 //flag pour indiquer l'etat de cuisson</li>
+        <li>event doneCooking // evenement pour indiquer une fin de cuisson</li>
+        <li>event startCooking // evenement pour indiquer le debut de la cuisson</li>
+        <li>var timerIsPressed : integer = 0 // variable pour indiquer que le bouton timer a ete pese (on est pret a entrer le temps
+        de cuisson)</li>
+        <li>event clearState // evenement en vue de reinitialiser les variables internes, generalement quand la cuisson est terminee
+        ou interrompue</li>
+        <li>event done // evenement indiquant l'arret/fin de la cuisson</li>
+        <li>event updateScreen // evenement pour mettre a jour l'affichage de l'ecran</li>
+      </ul><br>
+      <h2><b>Revision du systeme de réservations</b></h2>
       <div>
         Au fur et a mesure de notre rafinnement vers la version finale du devoir, nous nous sommes apercus
         que certains elements diminuaient la cohesion des operations qui sont demandees dans l'enonce. Nous avons
