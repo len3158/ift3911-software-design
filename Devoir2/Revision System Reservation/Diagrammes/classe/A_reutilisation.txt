@@ -23,6 +23,6 @@ méthodes dans la classe itinéraire soient supportées par les sous-classes (ou
 lui sont reliées.
 
 
-Et pour le prix sur la sections, nous avons decide de mettre le prix directement dans la classe Section plutot que de dupliquer les attributs prix comme ils etaient presents dans la classe siege et cabine
+Et pour le prix sur la sections, nous avons decide de mettre le prix directement dans la classe Section plutot que de dupliquer les attributs prix comme ils etaient presents dans la classe siege et cabine.
 
 (screencap prix section)

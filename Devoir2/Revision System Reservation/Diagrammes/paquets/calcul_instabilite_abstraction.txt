@@ -13,7 +13,7 @@ n'étaient pas bonnes
 Paquet GUI : 
 
 I = 2 / 0 + 2 = 1
-A = 0 / 4 = 0
+A = 0 / 3 = 0
 
 Paquet Reservation : 
 
@@ -38,12 +38,11 @@ A = 0
 Paquet Controleur :
 
 I = 4 / 1 + 4 = 0.8
-A = 1 / 9 = 0.111
-
+A = 1 / 12 = 0.08333
 
 On a pas plus de classes abstraites car, non seulement la plupart des classes représentent
 deja une entité (notre modele essaie le plus possible de diminuer le couplage, comme on
-le voit dans le diagramme de paquet, entre les différents paquets), de plus, les interfaces
+le voit dans le diagramme de paquet, entre les différents paquets), et les interfaces
 sont les elements les plus appropriés pour le contrôleur (paquet qui est probablement, le 
 plus susceptible d'avoir des classes abstraites compte tenu des relations entre les classes
 dans notre modele).

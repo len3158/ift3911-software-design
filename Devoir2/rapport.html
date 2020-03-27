@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html>
   <head>
     <title>IFT3911 - Devoir 2</title>
@@ -29,19 +28,19 @@
           <div class="col-lg-2">Mehran ASADI</div>
           <div class="col-lg-1">7837</div>
           <div class="col-lg-4">mehranasadi@live.ca</div>
-          <div class="col-lg-2">Temps de travail : 25h</div>
+          <div class="col-lg-2">Temps de travail : 35h</div>
         </div>
         <div class="row">
           <div class="col-lg-2">Gabriel TO</div>
           <div class="col-lg-1">0050</div>
           <div class="col-lg-4">gabriel.to@umontral.ca</div>
-          <div class="col-lg-2">Temps de travail : 25h</div>
+          <div class="col-lg-2">Temps de travail : 35h</div>
         </div>
         <div class="row">
           <div class="col-lg-2">Lenny SIEMENI</div>
           <div class="col-lg-1">5234</div>
           <div class="col-lg-4">lenny-joseph.siemeni.tchokote@umontreal.ca</div>
-          <div class="col-lg-2">Temps de travail : 25h</div>
+          <div class="col-lg-2">Temps de travail : 40h</div>
         </div>
       </header>
       <div><h3>Soumetteur : Lenny SIEMENI</h3></div>
@@ -59,7 +58,7 @@
               <td>Tunnel - Réseau de pétri</td>
               <td>X</td>
               <td>X</td>
-              <td></td>
+              <td>X</td>
             </tr>
             <tr>
               <td>Microwave - Application Java</td>
@@ -81,12 +80,12 @@
             <tr>
               <td>Diagramme de Sequence : Verifier Itineraire</td>
               <td>X</td>
-              <td></td>
+              <td>X</td>
               <td></td>
             </tr>
             <tr>
               <td>Diagramme de Sequence : Reserver un siege</td>
-              <td></td>
+              <td>X</td>
               <td>X</td>
               <td></td>
             </tr>
@@ -94,15 +93,15 @@
               <td>
                 Diagramme de Sequence : Payer un siege<br />
               </td>
-              <td></td>
-              <td></td>
               <td>X</td>
+              <td>X</td>
+              <td></td>
             </tr>
             <tr>
               <td>
                 Diagramme de Sequence : Verifier Vol<br />
               </td>
-              <td></td>
+              <td>X</td>
               <td>X</td>
               <td></td>
             </tr>
@@ -119,12 +118,6 @@
               <td>X</td>
             </tr>
             <tr>
-              <td>Diagramme d'état</td>
-              <td></td>
-              <td></td>
-              <td>X</td>
-            </tr>
-            <tr>
               <td>Justifications</td>
               <td>X</td>
               <td>X</td>
@@ -132,8 +125,8 @@
             </tr>
             <tr>
               <td>Rédaction du rapport</td>
-              <td>X</td>
-              <td>X</td>
+              <td></td>
+              <td></td>
               <td>X</td>
             </tr>
           </tbody>
@@ -143,20 +136,6 @@
         <a href="http://www-ens.iro.umontreal.ca/~syriani/courses/IFT3911-2020H/A2/A2.html">Énoncé</a>
       </div>
       <br />
-      <h2><b>Hypothèse</b></h2>
-      <div>
-        On a supposé qu'une une ligne ferroviaire est detenue par une compagnie
-        ferroviaire (pas comme le systeme français par exemple, dont le reseau
-        est detenu par l'état), et cette meme ligne offre plusieurs itinéraires.
-        (Cela permet de simplifier le traitement des lignes car on était pas sur
-        dans l'énoncé) Normes Numero de vol :
-        <a href="https://en.wikipedia.org/wiki/Flight_number#Conventions">Flight number Conventions (wikipedia)</a><br>
-        On a prefere adopter une approche plus centralisee sur les operation d'ajout/suppression/modification des donnees.
-        Nous avons suppose que les donnees se trouvent evidemment dans une base de donnee centrale, alors nous avons
-        voulu le plus possible normaliser et centraliser les operations qui reviennent soit frequemment dans le modele,
-        soit qui feront directement appel a la base de donnees.<br>
-      
-      </div><hr>
       <h2><b>Réseau de pétrit - Tunnel</b></h2>
       <div>
         On a effectué le réseau de maniere itérative. On est partit du modele le plus simple décrit par l'énonce (comme ce
@@ -247,189 +226,233 @@
         <li>event done // evenement indiquant l'arret/fin de la cuisson</li>
         <li>event updateScreen // evenement pour mettre a jour l'affichage de l'ecran</li>
       </ul><br>
+      <hr>
       <h2><b>Revision du systeme de réservations</b></h2>
       <div>
-        Au fur et a mesure de notre rafinnement vers la version finale du devoir, nous nous sommes apercus
-        que certains elements diminuaient la cohesion des operations qui sont demandees dans l'enonce. Nous avons
-        finit par supprimet le paquet <em>GUI</em> et <em>Listeners</em> du diagramme de paquets. 
-        <hr />
-        <img src="conceptionDomaine/diagrammes/diagramme_paquet_revise.jpg" />
-        <a href="conceptionDomaine/diagrammes/diagramme_paquet_(old).jpg">Ancienne version ici</a>
+        Voici le diagramme de classe révisé, on a le plus tenté de reprendre les éléments qui n'étaient pas optimaux
+        dans le devoir 1.
+        <img src="/Users/lennysiemeni/Bitbucket/ift3911/Devoir2/Revision System Reservation/Diagrammes/classe/diagramme_class_design.jpg" />
+      <br><br> On a rajouté des controleurs a toutes les classes qui représentent des entitées : <br>
+      <img src="/Users/lennysiemeni/Bitbucket/ift3911/Devoir2/Revision System Reservation/Diagrammes/classe/1_controleur.png"/>
+      <br>
+      <ul>
+      <li>C'est le cœur de notre élément de réutilisation le plus simple à identifier est le contrôleur.
+        Puisqu’il gère entre autres toutes les opérations, CRUD a la base de données, nous avions trouvé
+        efficace de l’implémenter comme interface auxquels toutes les entités qui requièrent des entrées ont la base
+        de données avec des opérations similaires (seul le type de données change). C’est le principe d’agrégation des
+        interfaces.</li><br>
+        <img
+          src="/Users/lennysiemeni/Bitbucket/ift3911/Devoir2/Revision System Reservation/Diagrammes/classe/2_vehicules.png" />
+          <br>
+      <br><li>On applique le même type de raisonnement pour les différents types de véhicules qui partagent des éléments
+        similaires (comme les sections, sièges, cabines, etc.). On diminue donc le couplage en ne dupliquant pas
+        les attributs. Ceci permet d’adhérer au Composite Reuse Principle (CRP). Plutôt que d’avoir trop d’héritage,
+        on délègue les opérations propres aux classes plus spécifiques (application), plutôt que d’utiliser l’héritage.</li>
+      <br>
+      <img
+        src="/Users/lennysiemeni/Bitbucket/ift3911/Devoir2/Revision System Reservation/Diagrammes/classe/3_section_paiement_transaction.png" />
+      <br>
+      <li>Pour la section du paiement, nous avons essaye le plus possible des le départ d’appliquer le principe SRP. Chaque
+      classe aurait comme attribut si et seulement si ces derniers on a rapport unique avec l’entité qu’ils représentent.<br>
+      On a egalement rajoute la methode "paiement();" qui manquait dans le devoir 1. Notez également la <em>cohésion logique lors du paiement/remboursement. Chaque module permet de faire uniquement 1 opération.</em></li><br>
+      <img
+        src="/Users/lennysiemeni/Bitbucket/ift3911/Devoir2/Revision System Reservation/Diagrammes/classe/4_itineraire.png" />
+      <br>
+      <li>Enfin ici pour l’itinéraire, nous avons le plus possible tente de respecter au maximum LSP. Afin que toutes
+      méthodes dans la classe itinéraire soient supportées par les sous-classes (ou les classes dépendantes) qui
+      lui sont reliées.
+      </li><br>
+      <img
+        src="/Users/lennysiemeni/Bitbucket/ift3911/Devoir2/Revision System Reservation/Diagrammes/classe/5_modification_prix.png" />
+      <br>
+      <li>Et pour le prix sur la sections, nous avons decide de mettre le prix directement dans la classe Section plutot que de
+      dupliquer les attributs prix comme ils etaient presents dans la classe siege et cabine. Afin de renforcer la <em>cohésion logique</em>, puisque les opérations portées sur les sieges/sections/cabines sont similaires.<br>
+
+      </li><br>
+    </ul><br>
+  </hr>
+          <h2><b>Retrospective sur notre design</b></h2>
+          <div>
+            Les éléments qui peuvent etre le mieux réutilisés sont ceux de la section paiement. La seule modification de la classe Personne
+            qui posera probleme c'est le retrait de l'attribut "unconfirmedReservation". On aurait peut etre pu mettre cette propriete dans la classe
+            reservation, mais nous avons cru bon qu'il etait plus important d'avoir la liste directement des reservations non confirmées dans la classe personne, ce qui permet de savoir directement les reservations non confirmees associees a un voyageur, plutot que d'avoir une longue liste de reservations non confirmees dans la base de données et de devoir faire des manipualtions supplémentaires
+            d'algebre relationnelles pour savoir a qui la reservation appartient-elle.<br><br>
+            <img src="/Users/lennysiemeni/Bitbucket/ift3911/Devoir2/Revision System Reservation/Diagrammes/reutilisable/Section_siege.png"/><br>
+            L'ensemble des controleurs permettent d'avoir une certaine uniformisation des requetes vers la base de données.<br><br>
+             Et enfin la gestion des sieges et des sections (particulierement les classes "SiegeSection" et "cabineSection") permettent une bonne reutilisation puisque chaque classe est definie pour une entité précise (principe SRP).
+            <img
+              src="/Users/lennysiemeni/Bitbucket/ift3911/Devoir2/Revision System Reservation/Diagrammes/reutilisable/Paiement_personne.png" /><br><br>
+              <h3><b>Faiblesse de notre design</b></h3>
+              Bien que nous voulions le plus possible eviter un couplage élevé dans notre design, celui reste tres rigide. Nous avons peut d'interfaces et de classe abstraites dans notre modele, et il s'est avéré difficile de modifier la structure de celui-ci. De plus, beaucoup de classes on un fardeau assez élevé. Meme si nous nous attendions a avoir, par exemple comme nous avions vu en classe, un fardeau élevé pour les classes de l'interface utilisateur, des classes comme <em>"transport"</em>, <em>"section"</em> ou encore <em>"itineraire"</em> qui devraient etre plus proche du domaine de métier ou d'architecture, elles restent quand meme sophistiquées.
+          </div>
+          <hr>
       </div>
       <hr />
-      <h2><b>Diagrammes de sequence du domaine</b></h2>
+      <h2><b>Reprise du diagramme de paquets</b></h2>
       <div>
-        Nous avons regroupe les operations de connexion d'un client au SGRV dans un 4 eme diagrame de sequence (<em>"Connexion Systeme"</em>) 
-        car la sequence interviennent frequemment dans cet ordre precis.
+        <ul>
+          <li>Suppression du paquet "Listeners" pour rester coherent avec le diagramme
+          de classes</li>
+          <li>On retrouve dans le package GUI toutes les classes relatives a la gestion
+          des interface du SRGV</li>
+          <li>Reservation regroupe toutes les classes regroupant les antites "actives".
+          C'est a dire toutes les entitees qui ont un liens de pret ou de loin avec
+          la reservation, les classes qui peveunt initier et qui font partie de la
+          sequence cle du processus de reservation. (donc cartes de credit, paiement,
+          transactions etc...)</li>
+          <li>On retrouve le meme concept pour le paquet "localisation". Comme dans un
+          modele entite association, on a essaye de regrouper toutes les classes ayant
+          des fonctionalitees similaires a la maniere des attributs similaires d'une
+          entite.</li>
+          <li>Le controleur regroupe toutes les classe et interfaces qui vont envoyer les
+          informations CRUD a la base de donnees. Favorisant la reutilisation et
+          l'aggregation des interfaces.</li>
+          <li>Quand au paquet section, on a essaye au maximum d'avoir un paquet le plus
+          stable possible. Pouvant servir de base au reste du modele. Les elements qui
+          peuvent changer le plus frequemment font parti du domaine de fondation :
+          c'est a dire les prix des sieges, sections, loges, ainsi que dans quel etat
+          une reservation peut se trouver. On a toutes-fois deplace l'enumeration "etat"
+          dans le paquet "reservation" car il y a un plus fort liens cohesif entre l'etat
+          d'une reservation et la classe "reservation" elle-meme. Il est donc plus
+          simple de regrouper ces deux elements dans le meme paquet.</li>
+        </ul>
+        <img src="/Users/lennysiemeni/Bitbucket/ift3911/Devoir2/Revision System Reservation/Diagrammes/paquets/diagramme_paquet_design.jpg"/>
+        <br><br>
+      </div>
+    </hr>
+      <h2><b>Calcul de l'instabilité et du fardeau</b></h2><br>
+      <div>
+        <pre>
+          Rappel Instabilité: Ce = nb dependences sortantes package
+          Ca = nb dependences entrantes package
+          
+          I = ce / ca + ce
+          
+          Rappel Abstraction : Nc = nb classes totales dans le package
+          Na = nb classes abstraites dans le package
+          A = Na / Nc
+          
+          On a eu besoin de reprendre des classes abstraites car les relations
+          n'étaient pas bonnes
+          
+          Paquet GUI :
+          
+          I = 2 / 0 + 2 = 1
+          A = 0 / 3 = 0
+          
+          Paquet Reservation :
+          
+          I = 1 / 3 + 1 = 0.25
+          A = 0
+          
+          Paquet TransportType :
+          
+          I = 1 / 2 + 1 = 0.33
+          A = 0
+          
+          Paquet section :
+          
+          I = 0 / 1 + 0 = 0
+          A = 0
+          
+          Paquet Localisation :
+          
+          I = 1 / 2 + 1 = 0.33
+          A = 0
+          
+          Paquet Controleur :
+          
+          I = 4 / 1 + 4 = 0.8
+          A = 1 / 12 = 0.08333
+          
+          On a pas plus de classes abstraites car, non seulement la plupart des classes représentent
+          deja une entité (notre modele essaie le plus possible de diminuer le couplage, comme on
+          le voit dans le diagramme de paquet, entre les différents paquets), et les interfaces
+          sont les elements les plus appropriés pour le contrôleur (paquet qui est probablement, le
+          plus susceptible d'avoir des classes abstraites compte tenu des relations entre les classes
+          dans notre modele).
+        </pre>
+        <b>Données IA :</b><br><br>
+        <img src="/Users/lennysiemeni/Bitbucket/ift3911/Devoir2/Revision System Reservation/Diagrammes/paquets/donnees_IA.png"/>
+        <br>Graphe IA :<br>
+        <img
+          src="/Users/lennysiemeni/Bitbucket/ift3911/Devoir2/Revision System Reservation/Diagrammes/paquets/graphe_IA.png" /><br><br>
+          Comme nous l'avions expliqué plus haut dans notre rétrospectives, nous avons, a part le paquet GUI, peu d'instabilité et peu d'asbratction. Meme si l'avantage d'avoir des paquets relativement stable est bon a prendre, cela rends notre design logiciel tres rigide. Ce n'est pas optimal si l'on souhaite faire des changements dans les classes, adapter le logiciel a un autre projet, ou encore si l'on souhaite faire beaucoup de réutilisation.<br><br>
+          <h2><b>Calcul du Fardeau</b></h2><br><br>
+          TODO TODO TODO
+        <br><br>
+      </div>
+      <h2><b>Reprise des diagrammes de sequence</b></h2>
+      <div>
+        En ayant corrigé les incohérences avec le diagramme de classe, les scénario alternatifs et le format pour les instanciations des elements.
         <hr />
         <h3>Payer un siege</h3>
-        <img src="conceptionDomaine/diagrammes/payer_siege.jpg" />
-        <hr />
-        <h3>Connexion au systeme</h3>
-        <img src="conceptionDomaine/diagrammes/connexion_systeme.jpg" />
+        <img src="/Users/lennysiemeni/Bitbucket/ift3911/Devoir2/Revision System Reservation/Diagrammes/sequence/payerLoge_Desgin.jpg" />
         <hr />
         <h3>Reserver un siege</h3>
-        <img src="conceptionDomaine/diagrammes/reserver_siege.jpg" />
+        <img src="/Users/lennysiemeni/Bitbucket/ift3911/Devoir2/Revision System Reservation/Diagrammes/sequence/ReserverLoge_Design.jpg" />
         <hr />
         <h3>Verifier Itineraire</h3>
-        <img src="conceptionDomaine/diagrammes/verifier_itineraire.jpg" />
-        <hr />
-        <h3>Verifier Vol</h3>
-        <img src="conceptionDomaine/diagrammes/verifier_vol.jpg" />
+        <img src="/Users/lennysiemeni/Bitbucket/ift3911/Devoir2/Revision System Reservation/Diagrammes/sequence/VerifierItineraire_Design.jpg" />
         <hr />
       </div>
-      <h2><b>Diagramme de classe du conceptuel</b></h2>
+      <hr />
+      <h2><b>Rerprise des Contraintes OCL</b></h2>
       <div>
-        <img src="conceptionDomaine/diagrammes/diagram_class_concept.jpg" />
-      </div>
-      <h2><b>Diagrammes de sequence de conception</b></h2>
-      <div>
-        <hr />
-        <h3>Payer un siege</h3>
-        <img src="designLogiciel/sequences/payer_siege.jpg" />
-        <hr />
-        <h3>Reserver un siege</h3>
-        <img src="designLogiciel/sequences/ReserverLoge.jpg" />
-        <hr />
-        <h3>Verifier Itineraire</h3>
-        <img src="designLogiciel/sequences/itineraire_aerien.jpg" />
-        <hr />
-      <h2><b>Diagramme de classe du design</b></h2>
-      <div>
-        <img src="designLogiciel/classes/diagramme_class_design.jpg" />
-      </div>
-      <h2><b>Contraintes OCL</b></h2>
-      <div>
-        <h4>L'aéroport de départ et d'arrivée sont différents</h4>
-        <div>
-          context Vol inv : <br />
-          <span class="tab">&nbsp;</span>self.portDepart.id <>
-          self.portAtterit.id
-        </div>
-        <br />
-        <h4>
-          La partie alphabétique de l'ID d'un vol est unique à chaque compagnie
-          et la partie numérique est unique à chaque vol au sein de la même
-          compagnie.
-        </h4>
-        <div>
-          context CatalogueCompanie inv: <br />
-          <span class="tab">&nbsp;</span>self.compagnie -> isUnique(nom) <br />
-          <span class="tab">&nbsp;</span>self.compagnie -> isUnique(idCoeVol)
-          <br />
-          context Compagnie inv: <br />
-          <span class="tab">&nbsp;</span>self.vol -> isUnique(idVolNumerique)
-        </div>
-        <br />
-
-        <h4>
-          Tous les sièges d'une même section ont le même prix dans la même
-          compagnie
-        </h4>
-        <div>
-          context Compagnie inv: <br />
-          <span class="tab">&nbsp;</span>
-          self.vol.avion.section.siege.allInstances() -> forAll(s1, s2:
-          self.vol.avion.section.siege | s1 <> s1 implies s1.prix = s2.prix)
-        </div>
-        <br />
-        <h4>
-          Réserver ne peut se faire que pour un siège libre. Identifiez la
-          postcondition de l'opération réserver().
-        </h4>
-        <div>
-          context Siege :: putReserve()<br />
-          <span class="tab">&nbsp;</span> pre : self.etat = Etat::Libre<br />
-          <span class="tab">&nbsp;</span> post : self.etat = Etat::Reserve<br />
-        </div>
-        <br />
-        <h4>Une gare est identifiée par trois lettres uniques à chaque gare</h4>
-        <div>
-          context Gare inv:<br />
-          <span class="tab">&nbsp;</span>self.Position -> isUnique(id)<br />
-        </div>
-        <br />
-        <h4>
-          Une ligne de train est identifiée par moins de six caractères uniques
-          à chaque ligne.
-        </h4>
-        <div>
-          context FerroviaireCie inv:<br />
-          <span class="tab">&nbsp;</span>self.compagnie.id.size() < 6<br />
-          <span class="tab">&nbsp;</span>self.compagnie -> isUnique(id)<br />
-        </div>
-        <br />
-        <h4>Un port est identifiée par trois lettres uniques à chaque port</h4>
-        <div>
-          context Port inv:<br />
-          <span class="tab">&nbsp;</span>self.Position -> isUnique(id)<br />
-        </div>
-        <br />
-        <h4>Un itineraire ne peut pas durer plus de 21 jours</h4>
-        <div>
-          context Croisiere inv:<br />
-          <span class="tab">&nbsp;</span>self.arrivee - self.depart < 21
-        </div>
-        <br />
-        <h4>Le port de départ et d'arrivée sont identique.</h4>
-        <div>
-          context Itineraire inv:<br />
-          <span class="tab">&nbsp;</span>self.positionDepart.croisiere.port ==
-          self.positionArrivee.croisiere.port
-        </div>
-        <br />
-        <h4>Tous les sièges d'une même section ont le même prix</h4>
-        <div>
-          context CroisiereCie inv:<br />
-          <span class="tab">&nbsp;</span
-          >self.compagnie.transport.section.loge.cabine.allInstances() ->
-          forAll(s1, s2: self.compagnie.transport.section.loge.cabine | s1 <> s1
-          implies s1.prix = s2.prix)
-        </div>
-        <br />
-        <h4>
-          Le client peut reserver une cabine disponible pour un itineraire donné
-        </h4>
-        <div>
-          context Cabine :: inv :<br />
-          <span class="tab">&nbsp;</span>pre : self.Loge.etat = Etat::Libre<br />
-          <span class="tab">&nbsp;</span>post : self.Loge.etat = Etat::Reserve
-        </div>
-        <br />
-        <h4>
-          Une compagnie de croisière est identifiée par moins de six caractères
-          uniques à chaque compagnie.
-        </h4>
-        <div>
-          context CroisiereCie inv:<br />
-          <span class="tab">&nbsp;</span>self.compagnie.id.size() < 6<br />
-          <span class="tab">&nbsp;</span>self.compagnie -> isUnique(id)
-        </div>
-        <br />
-        <h4>
-          Un paquebot peut etre assigne a plusieurs itineraires tant qu'ils ne
-          se chevauchent pas
-        </h4>
-        <div>
-          context Paquebot inv:<br />
-          <span class="tab">&nbsp;</span>not self.itineraires->exists(itin1,
-          itin2 | [ (itin1.positionDepart->union(itin1.suitePort)) ->
-          intersection (itin2.positionDepartt->union(itin2.suitePort))
-          ]->isEmpty())
-        </div>
+        Plusieurs contraintes OCL n'étaient pas bonnes dans le devoir 1 (voir manquantes pour certaines), en voici donc la correction :
+        <pre>
+          Il manquait la contrainte OCL dans le devoir 1 :
+          
+          
+          - L'aeroport est identifié par 3 LETTRES UNIQUES a chaque aeroport
+          context Aeroport inv :
+          self.Position -> id.size()==3 AND id.matches('[A-Z][A-Z][A-Z]')
+          
+          //Aide : https://wiki.xmldation.com/User_guide_for_OCL_rules_in_XMLdation_environment/Example_OCL_rules
+          
+          - Un id d'aéroport, gare et port est unique
+          
+          context Aeroport inv :
+          self.Position -> isUnique(id)
+          
+          context Gare inv :
+          self.Position -> isUnique(id)
+          
+          context Croisiere inv :
+          self.Position -> isUnique(id)
+          
+          
+          - CatalogueCompagnie n'existe pas dans le diagramme de classes => La partie
+          alphabétique de l'ID d'un vol est unique à chaque compagnie n'est pas
+          garantie dans votre OCL.
+          
+          En effet, ceci est probablement du a un manque de communication car on a iteré plusieurs
+          fois dans notre diagramme de classe. On probablement renommé certaines classes APRES avoir écrit
+          certaines contraintes dans le rapport du devoir 1. Donc les incoherences sont restées inaperçues.
+          
+          context Itineraire inv:
+          self.compagnie -> isUnique(nom) AND self.compagnie.nom.substring(1,3).matches('[A-Z][A-Z][A-Z]')
+          self.compagnie -> isUnique(idCoeVol)
+          
+          context vol inv:
+          self.vol -> isUnique(IATACode) AND IATACode.substring(1,3).matches('[A-Z][A-Z][A-Z]')
+          
+          - L'aéroport de départ et d'arrivée sont différents => Il faut montrer la différence entre les objets directement
+          =>"self.portDepart <> self.portAtterit "
+          
+            context Vol inv :
+            forAll(oclIsKindOf(Vol))-> self.Itineraire.depart <> self.Itineraire.arrivee
+          
+          
+              - Tous les sièges d'une même section ont le même prix dans la même
+              compagnie => Alternatives:
+          
+          
+              context Section inv:
+              self.Loge.sieges->forAll(s | s.prix = self.prix)
+        </pre>
       </div>
       <hr/>
-      <h2><b>Diagramme d'etat d'un siege</b></h2>
-      <div>
-        Simplement pour nous aider a bien comprendre dans quels etats un siege peut se trouver
-        et pourquoi.
-        <img src="conceptionDomaine/diagrammes/etat_siege_activite.jpg" />
-      </div>
-      <h2><b>Bonus : Code Java Genere</b></h2>
-      <div>
-        Le code java genere a partir de notre modele<br>
-        <img src="designLogiciel/generatedCode.png" />
-      </div>
     </div>
   </body>
 </html>

@@ -34,7 +34,8 @@ context Itineraire inv:
 context vol inv:
  self.vol -> isUnique(IATACode) AND IATACode.substring(1,3).matches('[A-Z][A-Z][A-Z]')
 
-- L'aéroport de départ et d'arrivée sont différents => Il faut montrer la différence entre les objets directement =>"self.portDepart <> self.portAtterit "
+- L'aéroport de départ et d'arrivée sont différents => Il faut montrer la différence entre les objets directement 
+=>"self.portDepart <> self.portAtterit "
 
 context Vol inv :
  forAll(oclIsKindOf(Vol))-> self.Itineraire.depart <> self.Itineraire.arrivee
