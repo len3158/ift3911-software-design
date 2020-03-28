@@ -282,8 +282,6 @@
              Et enfin la gestion des sieges et des sections (particulierement les classes "SiegeSection" et "cabineSection") permettent une bonne reutilisation puisque chaque classe est definie pour une entité précise (principe SRP).
             <img
               src="/Users/lennysiemeni/Bitbucket/ift3911/Devoir2/Revision System Reservation/Diagrammes/reutilisable/Paiement_personne.png" /><br><br>
-              <h3><b>Faiblesse de notre design</b></h3>
-              Bien que nous voulions le plus possible eviter un couplage élevé dans notre design, celui reste tres rigide. Nous avons peut d'interfaces et de classe abstraites dans notre modele, et il s'est avéré difficile de modifier la structure de celui-ci. De plus, beaucoup de classes on un fardeau assez élevé. Meme si nous nous attendions a avoir, par exemple comme nous avions vu en classe, un fardeau élevé pour les classes de l'interface utilisateur, des classes comme <em>"transport"</em>, <em>"section"</em> ou encore <em>"itineraire"</em> qui devraient etre plus proche du domaine de métier ou d'architecture, elles restent quand meme sophistiquées.
           </div>
           <hr>
       </div>
@@ -379,7 +377,60 @@
           src="/Users/lennysiemeni/Bitbucket/ift3911/Devoir2/Revision System Reservation/Diagrammes/paquets/graphe_IA.png" /><br><br>
           Comme nous l'avions expliqué plus haut dans notre rétrospectives, nous avons, a part le paquet GUI, peu d'instabilité et peu d'asbratction. Meme si l'avantage d'avoir des paquets relativement stable est bon a prendre, cela rends notre design logiciel tres rigide. Ce n'est pas optimal si l'on souhaite faire des changements dans les classes, adapter le logiciel a un autre projet, ou encore si l'on souhaite faire beaucoup de réutilisation.<br><br>
           <h2><b>Calcul du Fardeau</b></h2><br><br>
-          TODO TODO TODO
+          <pre>
+            Admin 1
+            AdminUI 2
+            ClientUI 2
+            SystemeReservation 3
+            Personne 3
+            CarteCredit 3
+            Position 3
+            Utilisateur 4
+            Transport 4
+            controleurPosition 4
+            Gare 4
+            Aeroport 4
+            Port 4
+            LigneTrain 4
+            Passager 5
+            Transaction 5
+            Paquebot 5
+            Avion 5
+            Train 5
+            Compagnie 5
+            controleurTransport 5
+            controleurLigneTrain 5
+            controleurPassager 6
+            Remboursement 6
+            Itineraire 6
+            croisiereCie 6
+            AerienneCie 6
+            ferroviaireCie 6
+            controleurCompagnie 6
+            controleurItineraire 7
+            Paiement 7
+            Croisiere 8
+            Vol 8
+            trajetTrain 8
+            Client 9
+            Section 10
+            CabineSection 11
+            controleurSection 11
+            Loge 12
+            SiegeSection 12
+            Cabine 13
+            controleurLoge 13
+            Siege 14
+            Reservation 18
+            controleurReservation 19
+          </pre>
+          <h3><b>Faiblesse de notre design</b></h3>
+          Bien que nous voulions le plus possible eviter un couplage élevé dans notre design, celui reste tres rigide. Nous avons
+          peut d'interfaces et de classe abstraites dans notre modele, et il s'est avéré difficile de modifier la structure de
+          celui-ci. De plus, beaucoup de classes on un fardeau assez élevé. Meme si nous nous attendions a avoir, par exemple
+          comme nous avions vu en classe, un fardeau élevé pour les classes de l'interface utilisateur, des classes comme
+          <em>"transport"</em>, <em>"section"</em> ou encore <em>"itineraire"</em> qui devraient etre plus proche du domaine de
+          métier ou d'architecture, elles restent quand meme sophistiquées.
         <br><br>
       </div>
       <h2><b>Reprise des diagrammes de sequence</b></h2>
