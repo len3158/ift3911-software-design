@@ -1,0 +1,8 @@
+.DS_Store
+build/
+out/
+bin/
+*.class
+.idea/
+*.iml
+*.vpp.bak*
